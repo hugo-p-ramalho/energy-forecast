@@ -11,3 +11,5 @@ Etapa 4 concluída. API e cliente Python, previsão por snapshot, painel e captu
 Atualização de operação: ativação atômica e histórico de snapshots, fallback em falha, estado de atualização no painel/API, consulta em lote, faixas empíricas, auditoria de cobertura/viés/picos/feriados e Docker com CI. Dez testes locais passaram. O benchmark HTTP foi executado com dados ONS. A imagem Docker foi construída, mas o daemon local recusou iniciar o contêiner por falta de espaço. A coleta histórica futura e a execução remota do CI ainda não ocorreram. Saldo da janela de cinco horas indisponível.
 
 Verificação final: executamos o conteúdo da imagem extraída em isolamento somente leitura como UID 10001. Com CSV real do ONS, saúde 200, acesso sem chave 401, lote autenticado de 28 previsões com faixas e painel 200. O Docker local ainda apresenta falta de espaço ao criar a camada do contêiner. Repositório remoto energy-forecast inexistente e integração recusou sua criação.
+
+Publicação concluída no GitHub. A execução 52150338426 do commit 92fbebb passou nos testes, build Docker, inicialização e consulta HTTP. A alteração posterior é apenas de documentação.
