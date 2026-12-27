@@ -1,0 +1,50 @@
+{
+  "fontes": [
+    {
+      "arquivo": "energy2022.csv",
+      "sha256": "5a83837fd9c0a76bbc235d72a53d0e8d25175cc24195dca8d67968e2d4def637",
+      "linhas": 1460
+    },
+    {
+      "arquivo": "energy2023.csv",
+      "sha256": "65eee344d63d5d503d639cd740aebd921c87edcb04fab971fdf2279f08876883",
+      "linhas": 1460
+    },
+    {
+      "arquivo": "energy2024.csv",
+      "sha256": "e2efd55f73617e1e2f4195681e69677eb785b3b948becd1e92f4f98deb7585b0",
+      "linhas": 1464
+    },
+    {
+      "arquivo": "energy2025.csv",
+      "sha256": "18d5f6ad9a8648c6758067fddd866ea5ab798a8e42b45679726b0d84a7ff91a6",
+      "linhas": 1460
+    }
+  ],
+  "cobertura": {
+    "N": {
+      "inicio": "2022-01-01",
+      "fim": "2025-12-31",
+      "linhas": 1461,
+      "lacunas": []
+    },
+    "NE": {
+      "inicio": "2022-01-01",
+      "fim": "2025-12-31",
+      "linhas": 1461,
+      "lacunas": []
+    },
+    "S": {
+      "inicio": "2022-01-01",
+      "fim": "2025-12-31",
+      "linhas": 1461,
+      "lacunas": []
+    },
+    "SE": {
+      "inicio": "2022-01-01",
+      "fim": "2025-12-31",
+      "linhas": 1461,
+      "lacunas": []
+    }
+  }
+}
