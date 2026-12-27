@@ -41,3 +41,25 @@ O contrato é CSV UTF-8 com serie, data no formato AAAA-MM-DD e valor numérico 
 2. Referências e avaliação retrospectiva por horizonte.
 3. Comparação com modelos treinados e avaliação temporal com data de corte reservada.
 4. Integração, demonstração e validação final.
+
+## Etapa 3 | Comparação de modelos
+
+Baixe também o arquivo CARGA_ENERGIA_2026.csv pelo padrão acima, gravando-o como energy2026.csv. Normalize os cinco arquivos em serie-ons-2026.csv. O relatório cobertura-2026.json registra as impressões digitais dos arquivos usados. O snapshot de 2026 contém dados até 25 de dezembro. A janela de teste termina em novembro.
+
+```sh
+python -m pip install -r requirements.txt
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python modelos.py serie-ons-2026.csv
+```
+
+Comparei persistência, semana anterior, média de quatro semanas, Ridge e HistGradientBoosting. Os modelos recebem valores anteriores à previsão, cargas de semanas comparáveis e atributos de calendário. Cada origem prevê os sete dias diretamente. O mesmo ajuste por subsistema recebe o horizonte como atributo. Para atraso de um dia, tanto as variáveis quanto o último rótulo de treino respeitam o corte de disponibilidade simulado.
+
+Treinei até 2024, escolhi por MAE em 2025 e reajustei usando somente observações disponíveis antes da primeira origem de teste. O teste cobriu janeiro a novembro de 2026, com 328 origens completas por subsistema e cenário. Os hiperparâmetros das duas famílias foram fixados antes da comparação. A referência de cada subsistema foi selecionada em 2025.
+
+| Subsistema | MAE referência | MAE Ridge | Queda | Queda com atraso de 1 dia |
+|---|---:|---:|---:|---:|
+| Norte | 238,8 | 202,2 | 15,32% | 14,52% |
+| Nordeste | 423,9 | 399,4 | 5,77% | 4,74% |
+| Sul | 868,4 | 751,0 | 13,51% | 13,23% |
+| Sudeste/Centro-Oeste | 1.933,0 | 1.794,1 | 7,19% | 5,96% |
+
+MAE em MW médios. Veja resultados-modelos.json para RMSE, métricas por horizonte e todos os candidatos. As origens sobrepõem datas. A comparação descreve erro observado e não mede significância, economia operacional ou desempenho sob atraso real de publicação. A etapa 4 prepara o uso em outro sistema.
