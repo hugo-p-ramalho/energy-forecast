@@ -5,3 +5,5 @@ Projeto 3 de 5. Etapas 1 e 2 concluídas. Fonte ONS diária de 2022 a 2025, 5.84
 Próxima etapa: comparar modelos treinados com cada referência, documentar origem dos atributos e reservar um período que não tenha sido usado para escolher detalhes do modelo. Testar primeiro com dados de publicação conhecida ou simular o atraso explicitamente.
 
 Etapa 3 concluída. Ridge e HistGradientBoosting comparados com três referências. Seleção 2025, teste de jan–nov de 2026, atraso simulado de zero e um dia. Ridge escolhido em todos os subsistemas nos dois cenários. Artefato de métricas e cobertura versionados. O teste de 2026 já foi examinado e não deve ser reaproveitado para selecionar novas variantes. Próxima etapa: API ou formato consumível por outros sistemas, demonstração, testes ponta a ponta e documentação. Saldo de uso indisponível.
+
+Etapa 4 concluída. API e cliente Python, previsão por snapshot, painel e captura real do ONS. Adicionado CSV sintético de estoque para testar reutilização. Testes validaram proteção, códigos HTTP e atraso de um dia. Chromium validou gráfico, série, sete linhas e largura de 360 px. Publicação externa não realizada.

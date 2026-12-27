@@ -52,9 +52,13 @@ def sample(values, start, end, delay):
     return tuple(np.asarray(col) for col in zip(*rows))
 
 
+def fit_ridge(x, y):
+    return make_pipeline(StandardScaler(), Ridge(alpha=10)).fit(x, y)
+
+
 def fit_models(x, y):
     return {
-        "ridge": make_pipeline(StandardScaler(), Ridge(alpha=10)).fit(x,y),
+        "ridge": fit_ridge(x, y),
         "hist_gradient_boosting": HistGradientBoostingRegressor(
             max_iter=100, max_leaf_nodes=15, random_state=42, early_stopping=False).fit(x,y),
     }

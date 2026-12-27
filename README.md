@@ -63,3 +63,26 @@ Treinei até 2024, escolhi por MAE em 2025 e reajustei usando somente observaç�
 | Sudeste/Centro-Oeste | 1.933,0 | 1.794,1 | 7,19% | 5,96% |
 
 MAE em MW médios. Veja resultados-modelos.json para RMSE, métricas por horizonte e todos os candidatos. As origens sobrepõem datas. A comparação descreve erro observado e não mede significância, economia operacional ou desempenho sob atraso real de publicação. A etapa 4 prepara o uso em outro sistema.
+
+## Etapa 4 | Reutilização e demonstração
+
+Com Python 3.12 em ambiente virtual, instale as dependências e rode a API em loopback.
+
+```sh
+python -m pip install -r requirements-api.txt
+ENERGY_CSV=exemplos/estoque.csv ENERGY_UNIT=unidades python -m uvicorn api:create_app --factory --host 127.0.0.1
+```
+
+Abra o painel em http://127.0.0.1:8000/painel/. O CSV de estoque é sintético e serve para testar o contrato. Para a demonstração com o ONS, informe o caminho do CSV normalizado e ENERGY_UNIT='MW médios'. A imagem abaixo usa o snapshot real com observações até 25 de dezembro de 2026.
+
+![Painel com série observada e previsão de sete dias para o Sudeste e Centro-Oeste](docs/painel.png)
+
+Em outro terminal, execute `python cliente.py estoque`. Outros sistemas podem importar consultar de cliente.py ou chamar GET /v1/previsoes/{serie}, com o identificador da série como segmento da URL sem barras. GET /v1/series lista os identificadores. A documentação OpenAPI fica em /docs. Use /health para verificar a inicialização.
+
+- Configure ENERGY_CSV com UTF-8 e cabeçalhos serie,data,valor. Forneça histórico suficiente para montar ao menos uma janela de treino completa, além de dados recentes sem lacunas nas datas usadas pelos atributos. O serviço recusa iniciar quando uma série não tem o histórico requerido.
+- ENERGY_DELAY aceita 0 ou 1. Com atraso 1, a primeira previsão começa dois dias depois da última observação. As respostas incluem as datas, a última observação, o modelo, a unidade e o SHA-256 do CSV.
+- A API prepara as séries na inicialização, ajustando Ridge com a carga disponível no snapshot. As consultas só leem as previsões já calculadas. Para atualizar o histórico, gere outro CSV e reinicie a aplicação. Verifique datas e unidade.
+- Para proteger os dados, defina ENERGY_API_KEY no servidor e no cliente e use ENERGY_REQUIRE_KEY=1 no servidor. A chave vai no cabeçalho X-API-Key. A API retorna 401 para chave ausente ou inválida e 404 para série desconhecida. Para acesso pela rede, configure HTTPS e controles de infraestrutura.
+- Para executar os testes, instale httpx==0.28.1 além dos requisitos da API e rode `python -m unittest`.
+
+O modelo foi validado nas séries e no período descritos na etapa 3. Ao trocar de domínio, refaça a seleção e a avaliação temporal. O exemplo sintético valida o contrato de integração.
