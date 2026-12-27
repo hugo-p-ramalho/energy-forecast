@@ -1,7 +1,7 @@
 from datetime import date, timedelta
 import unittest
 
-from modelos import features, sample
+from modelos import features, sample, validation_dates
 
 
 class ModelTest(unittest.TestCase):
@@ -14,6 +14,9 @@ class ModelTest(unittest.TestCase):
                 x = features(history, first, first+timedelta(days=step), delay)
                 self.assertEqual(x[0], 0)
                 self.assertEqual(x[-1], step+1)
+
+    def test_validation_cutoff_respects_availability(self):
+        self.assertEqual(validation_dates(1)[1], date(2025, 12, 30))
 
     def test_training_labels_stay_in_window(self):
         first = date(2025, 2, 1)

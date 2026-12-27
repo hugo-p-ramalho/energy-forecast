@@ -1,0 +1,1358 @@
+{
+  "0": {
+    "total": 112,
+    "cobertos": 85,
+    "casos": [
+      {
+        "serie": "N",
+        "origem": "2026-01-01",
+        "data": "2026-01-01",
+        "coberto": true
+      },
+      {
+        "serie": "N",
+        "origem": "2026-01-01",
+        "data": "2026-01-02",
+        "coberto": true
+      },
+      {
+        "serie": "N",
+        "origem": "2026-01-01",
+        "data": "2026-01-03",
+        "coberto": true
+      },
+      {
+        "serie": "N",
+        "origem": "2026-01-01",
+        "data": "2026-01-04",
+        "coberto": true
+      },
+      {
+        "serie": "N",
+        "origem": "2026-01-01",
+        "data": "2026-01-05",
+        "coberto": true
+      },
+      {
+        "serie": "N",
+        "origem": "2026-01-01",
+        "data": "2026-01-06",
+        "coberto": true
+      },
+      {
+        "serie": "N",
+        "origem": "2026-01-01",
+        "data": "2026-01-07",
+        "coberto": true
+      },
+      {
+        "serie": "NE",
+        "origem": "2026-01-01",
+        "data": "2026-01-01",
+        "coberto": false
+      },
+      {
+        "serie": "NE",
+        "origem": "2026-01-01",
+        "data": "2026-01-02",
+        "coberto": true
+      },
+      {
+        "serie": "NE",
+        "origem": "2026-01-01",
+        "data": "2026-01-03",
+        "coberto": true
+      },
+      {
+        "serie": "NE",
+        "origem": "2026-01-01",
+        "data": "2026-01-04",
+        "coberto": true
+      },
+      {
+        "serie": "NE",
+        "origem": "2026-01-01",
+        "data": "2026-01-05",
+        "coberto": true
+      },
+      {
+        "serie": "NE",
+        "origem": "2026-01-01",
+        "data": "2026-01-06",
+        "coberto": true
+      },
+      {
+        "serie": "NE",
+        "origem": "2026-01-01",
+        "data": "2026-01-07",
+        "coberto": true
+      },
+      {
+        "serie": "S",
+        "origem": "2026-01-01",
+        "data": "2026-01-01",
+        "coberto": false
+      },
+      {
+        "serie": "S",
+        "origem": "2026-01-01",
+        "data": "2026-01-02",
+        "coberto": false
+      },
+      {
+        "serie": "S",
+        "origem": "2026-01-01",
+        "data": "2026-01-03",
+        "coberto": true
+      },
+      {
+        "serie": "S",
+        "origem": "2026-01-01",
+        "data": "2026-01-04",
+        "coberto": false
+      },
+      {
+        "serie": "S",
+        "origem": "2026-01-01",
+        "data": "2026-01-05",
+        "coberto": false
+      },
+      {
+        "serie": "S",
+        "origem": "2026-01-01",
+        "data": "2026-01-06",
+        "coberto": true
+      },
+      {
+        "serie": "S",
+        "origem": "2026-01-01",
+        "data": "2026-01-07",
+        "coberto": false
+      },
+      {
+        "serie": "SE",
+        "origem": "2026-01-01",
+        "data": "2026-01-01",
+        "coberto": false
+      },
+      {
+        "serie": "SE",
+        "origem": "2026-01-01",
+        "data": "2026-01-02",
+        "coberto": true
+      },
+      {
+        "serie": "SE",
+        "origem": "2026-01-01",
+        "data": "2026-01-03",
+        "coberto": true
+      },
+      {
+        "serie": "SE",
+        "origem": "2026-01-01",
+        "data": "2026-01-04",
+        "coberto": true
+      },
+      {
+        "serie": "SE",
+        "origem": "2026-01-01",
+        "data": "2026-01-05",
+        "coberto": true
+      },
+      {
+        "serie": "SE",
+        "origem": "2026-01-01",
+        "data": "2026-01-06",
+        "coberto": true
+      },
+      {
+        "serie": "SE",
+        "origem": "2026-01-01",
+        "data": "2026-01-07",
+        "coberto": true
+      },
+      {
+        "serie": "N",
+        "origem": "2026-04-01",
+        "data": "2026-04-01",
+        "coberto": false
+      },
+      {
+        "serie": "N",
+        "origem": "2026-04-01",
+        "data": "2026-04-02",
+        "coberto": false
+      },
+      {
+        "serie": "N",
+        "origem": "2026-04-01",
+        "data": "2026-04-03",
+        "coberto": false
+      },
+      {
+        "serie": "N",
+        "origem": "2026-04-01",
+        "data": "2026-04-04",
+        "coberto": false
+      },
+      {
+        "serie": "N",
+        "origem": "2026-04-01",
+        "data": "2026-04-05",
+        "coberto": false
+      },
+      {
+        "serie": "N",
+        "origem": "2026-04-01",
+        "data": "2026-04-06",
+        "coberto": true
+      },
+      {
+        "serie": "N",
+        "origem": "2026-04-01",
+        "data": "2026-04-07",
+        "coberto": false
+      },
+      {
+        "serie": "NE",
+        "origem": "2026-04-01",
+        "data": "2026-04-01",
+        "coberto": true
+      },
+      {
+        "serie": "NE",
+        "origem": "2026-04-01",
+        "data": "2026-04-02",
+        "coberto": true
+      },
+      {
+        "serie": "NE",
+        "origem": "2026-04-01",
+        "data": "2026-04-03",
+        "coberto": false
+      },
+      {
+        "serie": "NE",
+        "origem": "2026-04-01",
+        "data": "2026-04-04",
+        "coberto": false
+      },
+      {
+        "serie": "NE",
+        "origem": "2026-04-01",
+        "data": "2026-04-05",
+        "coberto": true
+      },
+      {
+        "serie": "NE",
+        "origem": "2026-04-01",
+        "data": "2026-04-06",
+        "coberto": true
+      },
+      {
+        "serie": "NE",
+        "origem": "2026-04-01",
+        "data": "2026-04-07",
+        "coberto": true
+      },
+      {
+        "serie": "S",
+        "origem": "2026-04-01",
+        "data": "2026-04-01",
+        "coberto": true
+      },
+      {
+        "serie": "S",
+        "origem": "2026-04-01",
+        "data": "2026-04-02",
+        "coberto": true
+      },
+      {
+        "serie": "S",
+        "origem": "2026-04-01",
+        "data": "2026-04-03",
+        "coberto": false
+      },
+      {
+        "serie": "S",
+        "origem": "2026-04-01",
+        "data": "2026-04-04",
+        "coberto": true
+      },
+      {
+        "serie": "S",
+        "origem": "2026-04-01",
+        "data": "2026-04-05",
+        "coberto": false
+      },
+      {
+        "serie": "S",
+        "origem": "2026-04-01",
+        "data": "2026-04-06",
+        "coberto": false
+      },
+      {
+        "serie": "S",
+        "origem": "2026-04-01",
+        "data": "2026-04-07",
+        "coberto": true
+      },
+      {
+        "serie": "SE",
+        "origem": "2026-04-01",
+        "data": "2026-04-01",
+        "coberto": true
+      },
+      {
+        "serie": "SE",
+        "origem": "2026-04-01",
+        "data": "2026-04-02",
+        "coberto": true
+      },
+      {
+        "serie": "SE",
+        "origem": "2026-04-01",
+        "data": "2026-04-03",
+        "coberto": false
+      },
+      {
+        "serie": "SE",
+        "origem": "2026-04-01",
+        "data": "2026-04-04",
+        "coberto": true
+      },
+      {
+        "serie": "SE",
+        "origem": "2026-04-01",
+        "data": "2026-04-05",
+        "coberto": true
+      },
+      {
+        "serie": "SE",
+        "origem": "2026-04-01",
+        "data": "2026-04-06",
+        "coberto": true
+      },
+      {
+        "serie": "SE",
+        "origem": "2026-04-01",
+        "data": "2026-04-07",
+        "coberto": true
+      },
+      {
+        "serie": "N",
+        "origem": "2026-07-01",
+        "data": "2026-07-01",
+        "coberto": true
+      },
+      {
+        "serie": "N",
+        "origem": "2026-07-01",
+        "data": "2026-07-02",
+        "coberto": true
+      },
+      {
+        "serie": "N",
+        "origem": "2026-07-01",
+        "data": "2026-07-03",
+        "coberto": true
+      },
+      {
+        "serie": "N",
+        "origem": "2026-07-01",
+        "data": "2026-07-04",
+        "coberto": true
+      },
+      {
+        "serie": "N",
+        "origem": "2026-07-01",
+        "data": "2026-07-05",
+        "coberto": true
+      },
+      {
+        "serie": "N",
+        "origem": "2026-07-01",
+        "data": "2026-07-06",
+        "coberto": true
+      },
+      {
+        "serie": "N",
+        "origem": "2026-07-01",
+        "data": "2026-07-07",
+        "coberto": true
+      },
+      {
+        "serie": "NE",
+        "origem": "2026-07-01",
+        "data": "2026-07-01",
+        "coberto": true
+      },
+      {
+        "serie": "NE",
+        "origem": "2026-07-01",
+        "data": "2026-07-02",
+        "coberto": true
+      },
+      {
+        "serie": "NE",
+        "origem": "2026-07-01",
+        "data": "2026-07-03",
+        "coberto": true
+      },
+      {
+        "serie": "NE",
+        "origem": "2026-07-01",
+        "data": "2026-07-04",
+        "coberto": true
+      },
+      {
+        "serie": "NE",
+        "origem": "2026-07-01",
+        "data": "2026-07-05",
+        "coberto": true
+      },
+      {
+        "serie": "NE",
+        "origem": "2026-07-01",
+        "data": "2026-07-06",
+        "coberto": true
+      },
+      {
+        "serie": "NE",
+        "origem": "2026-07-01",
+        "data": "2026-07-07",
+        "coberto": true
+      },
+      {
+        "serie": "S",
+        "origem": "2026-07-01",
+        "data": "2026-07-01",
+        "coberto": true
+      },
+      {
+        "serie": "S",
+        "origem": "2026-07-01",
+        "data": "2026-07-02",
+        "coberto": true
+      },
+      {
+        "serie": "S",
+        "origem": "2026-07-01",
+        "data": "2026-07-03",
+        "coberto": true
+      },
+      {
+        "serie": "S",
+        "origem": "2026-07-01",
+        "data": "2026-07-04",
+        "coberto": true
+      },
+      {
+        "serie": "S",
+        "origem": "2026-07-01",
+        "data": "2026-07-05",
+        "coberto": true
+      },
+      {
+        "serie": "S",
+        "origem": "2026-07-01",
+        "data": "2026-07-06",
+        "coberto": true
+      },
+      {
+        "serie": "S",
+        "origem": "2026-07-01",
+        "data": "2026-07-07",
+        "coberto": true
+      },
+      {
+        "serie": "SE",
+        "origem": "2026-07-01",
+        "data": "2026-07-01",
+        "coberto": true
+      },
+      {
+        "serie": "SE",
+        "origem": "2026-07-01",
+        "data": "2026-07-02",
+        "coberto": true
+      },
+      {
+        "serie": "SE",
+        "origem": "2026-07-01",
+        "data": "2026-07-03",
+        "coberto": true
+      },
+      {
+        "serie": "SE",
+        "origem": "2026-07-01",
+        "data": "2026-07-04",
+        "coberto": true
+      },
+      {
+        "serie": "SE",
+        "origem": "2026-07-01",
+        "data": "2026-07-05",
+        "coberto": true
+      },
+      {
+        "serie": "SE",
+        "origem": "2026-07-01",
+        "data": "2026-07-06",
+        "coberto": true
+      },
+      {
+        "serie": "SE",
+        "origem": "2026-07-01",
+        "data": "2026-07-07",
+        "coberto": true
+      },
+      {
+        "serie": "N",
+        "origem": "2026-10-01",
+        "data": "2026-10-01",
+        "coberto": true
+      },
+      {
+        "serie": "N",
+        "origem": "2026-10-01",
+        "data": "2026-10-02",
+        "coberto": true
+      },
+      {
+        "serie": "N",
+        "origem": "2026-10-01",
+        "data": "2026-10-03",
+        "coberto": false
+      },
+      {
+        "serie": "N",
+        "origem": "2026-10-01",
+        "data": "2026-10-04",
+        "coberto": false
+      },
+      {
+        "serie": "N",
+        "origem": "2026-10-01",
+        "data": "2026-10-05",
+        "coberto": true
+      },
+      {
+        "serie": "N",
+        "origem": "2026-10-01",
+        "data": "2026-10-06",
+        "coberto": true
+      },
+      {
+        "serie": "N",
+        "origem": "2026-10-01",
+        "data": "2026-10-07",
+        "coberto": true
+      },
+      {
+        "serie": "NE",
+        "origem": "2026-10-01",
+        "data": "2026-10-01",
+        "coberto": true
+      },
+      {
+        "serie": "NE",
+        "origem": "2026-10-01",
+        "data": "2026-10-02",
+        "coberto": true
+      },
+      {
+        "serie": "NE",
+        "origem": "2026-10-01",
+        "data": "2026-10-03",
+        "coberto": true
+      },
+      {
+        "serie": "NE",
+        "origem": "2026-10-01",
+        "data": "2026-10-04",
+        "coberto": false
+      },
+      {
+        "serie": "NE",
+        "origem": "2026-10-01",
+        "data": "2026-10-05",
+        "coberto": true
+      },
+      {
+        "serie": "NE",
+        "origem": "2026-10-01",
+        "data": "2026-10-06",
+        "coberto": true
+      },
+      {
+        "serie": "NE",
+        "origem": "2026-10-01",
+        "data": "2026-10-07",
+        "coberto": false
+      },
+      {
+        "serie": "S",
+        "origem": "2026-10-01",
+        "data": "2026-10-01",
+        "coberto": true
+      },
+      {
+        "serie": "S",
+        "origem": "2026-10-01",
+        "data": "2026-10-02",
+        "coberto": true
+      },
+      {
+        "serie": "S",
+        "origem": "2026-10-01",
+        "data": "2026-10-03",
+        "coberto": true
+      },
+      {
+        "serie": "S",
+        "origem": "2026-10-01",
+        "data": "2026-10-04",
+        "coberto": true
+      },
+      {
+        "serie": "S",
+        "origem": "2026-10-01",
+        "data": "2026-10-05",
+        "coberto": false
+      },
+      {
+        "serie": "S",
+        "origem": "2026-10-01",
+        "data": "2026-10-06",
+        "coberto": true
+      },
+      {
+        "serie": "S",
+        "origem": "2026-10-01",
+        "data": "2026-10-07",
+        "coberto": true
+      },
+      {
+        "serie": "SE",
+        "origem": "2026-10-01",
+        "data": "2026-10-01",
+        "coberto": true
+      },
+      {
+        "serie": "SE",
+        "origem": "2026-10-01",
+        "data": "2026-10-02",
+        "coberto": true
+      },
+      {
+        "serie": "SE",
+        "origem": "2026-10-01",
+        "data": "2026-10-03",
+        "coberto": false
+      },
+      {
+        "serie": "SE",
+        "origem": "2026-10-01",
+        "data": "2026-10-04",
+        "coberto": false
+      },
+      {
+        "serie": "SE",
+        "origem": "2026-10-01",
+        "data": "2026-10-05",
+        "coberto": true
+      },
+      {
+        "serie": "SE",
+        "origem": "2026-10-01",
+        "data": "2026-10-06",
+        "coberto": false
+      },
+      {
+        "serie": "SE",
+        "origem": "2026-10-01",
+        "data": "2026-10-07",
+        "coberto": true
+      }
+    ]
+  },
+  "1": {
+    "total": 112,
+    "cobertos": 90,
+    "casos": [
+      {
+        "serie": "N",
+        "origem": "2026-01-01",
+        "data": "2026-01-01",
+        "coberto": true
+      },
+      {
+        "serie": "N",
+        "origem": "2026-01-01",
+        "data": "2026-01-02",
+        "coberto": true
+      },
+      {
+        "serie": "N",
+        "origem": "2026-01-01",
+        "data": "2026-01-03",
+        "coberto": true
+      },
+      {
+        "serie": "N",
+        "origem": "2026-01-01",
+        "data": "2026-01-04",
+        "coberto": true
+      },
+      {
+        "serie": "N",
+        "origem": "2026-01-01",
+        "data": "2026-01-05",
+        "coberto": true
+      },
+      {
+        "serie": "N",
+        "origem": "2026-01-01",
+        "data": "2026-01-06",
+        "coberto": true
+      },
+      {
+        "serie": "N",
+        "origem": "2026-01-01",
+        "data": "2026-01-07",
+        "coberto": true
+      },
+      {
+        "serie": "NE",
+        "origem": "2026-01-01",
+        "data": "2026-01-01",
+        "coberto": false
+      },
+      {
+        "serie": "NE",
+        "origem": "2026-01-01",
+        "data": "2026-01-02",
+        "coberto": true
+      },
+      {
+        "serie": "NE",
+        "origem": "2026-01-01",
+        "data": "2026-01-03",
+        "coberto": true
+      },
+      {
+        "serie": "NE",
+        "origem": "2026-01-01",
+        "data": "2026-01-04",
+        "coberto": true
+      },
+      {
+        "serie": "NE",
+        "origem": "2026-01-01",
+        "data": "2026-01-05",
+        "coberto": true
+      },
+      {
+        "serie": "NE",
+        "origem": "2026-01-01",
+        "data": "2026-01-06",
+        "coberto": true
+      },
+      {
+        "serie": "NE",
+        "origem": "2026-01-01",
+        "data": "2026-01-07",
+        "coberto": true
+      },
+      {
+        "serie": "S",
+        "origem": "2026-01-01",
+        "data": "2026-01-01",
+        "coberto": false
+      },
+      {
+        "serie": "S",
+        "origem": "2026-01-01",
+        "data": "2026-01-02",
+        "coberto": false
+      },
+      {
+        "serie": "S",
+        "origem": "2026-01-01",
+        "data": "2026-01-03",
+        "coberto": true
+      },
+      {
+        "serie": "S",
+        "origem": "2026-01-01",
+        "data": "2026-01-04",
+        "coberto": false
+      },
+      {
+        "serie": "S",
+        "origem": "2026-01-01",
+        "data": "2026-01-05",
+        "coberto": false
+      },
+      {
+        "serie": "S",
+        "origem": "2026-01-01",
+        "data": "2026-01-06",
+        "coberto": true
+      },
+      {
+        "serie": "S",
+        "origem": "2026-01-01",
+        "data": "2026-01-07",
+        "coberto": true
+      },
+      {
+        "serie": "SE",
+        "origem": "2026-01-01",
+        "data": "2026-01-01",
+        "coberto": false
+      },
+      {
+        "serie": "SE",
+        "origem": "2026-01-01",
+        "data": "2026-01-02",
+        "coberto": true
+      },
+      {
+        "serie": "SE",
+        "origem": "2026-01-01",
+        "data": "2026-01-03",
+        "coberto": true
+      },
+      {
+        "serie": "SE",
+        "origem": "2026-01-01",
+        "data": "2026-01-04",
+        "coberto": true
+      },
+      {
+        "serie": "SE",
+        "origem": "2026-01-01",
+        "data": "2026-01-05",
+        "coberto": true
+      },
+      {
+        "serie": "SE",
+        "origem": "2026-01-01",
+        "data": "2026-01-06",
+        "coberto": true
+      },
+      {
+        "serie": "SE",
+        "origem": "2026-01-01",
+        "data": "2026-01-07",
+        "coberto": true
+      },
+      {
+        "serie": "N",
+        "origem": "2026-04-01",
+        "data": "2026-04-01",
+        "coberto": false
+      },
+      {
+        "serie": "N",
+        "origem": "2026-04-01",
+        "data": "2026-04-02",
+        "coberto": false
+      },
+      {
+        "serie": "N",
+        "origem": "2026-04-01",
+        "data": "2026-04-03",
+        "coberto": false
+      },
+      {
+        "serie": "N",
+        "origem": "2026-04-01",
+        "data": "2026-04-04",
+        "coberto": false
+      },
+      {
+        "serie": "N",
+        "origem": "2026-04-01",
+        "data": "2026-04-05",
+        "coberto": false
+      },
+      {
+        "serie": "N",
+        "origem": "2026-04-01",
+        "data": "2026-04-06",
+        "coberto": false
+      },
+      {
+        "serie": "N",
+        "origem": "2026-04-01",
+        "data": "2026-04-07",
+        "coberto": false
+      },
+      {
+        "serie": "NE",
+        "origem": "2026-04-01",
+        "data": "2026-04-01",
+        "coberto": true
+      },
+      {
+        "serie": "NE",
+        "origem": "2026-04-01",
+        "data": "2026-04-02",
+        "coberto": true
+      },
+      {
+        "serie": "NE",
+        "origem": "2026-04-01",
+        "data": "2026-04-03",
+        "coberto": false
+      },
+      {
+        "serie": "NE",
+        "origem": "2026-04-01",
+        "data": "2026-04-04",
+        "coberto": false
+      },
+      {
+        "serie": "NE",
+        "origem": "2026-04-01",
+        "data": "2026-04-05",
+        "coberto": true
+      },
+      {
+        "serie": "NE",
+        "origem": "2026-04-01",
+        "data": "2026-04-06",
+        "coberto": true
+      },
+      {
+        "serie": "NE",
+        "origem": "2026-04-01",
+        "data": "2026-04-07",
+        "coberto": true
+      },
+      {
+        "serie": "S",
+        "origem": "2026-04-01",
+        "data": "2026-04-01",
+        "coberto": true
+      },
+      {
+        "serie": "S",
+        "origem": "2026-04-01",
+        "data": "2026-04-02",
+        "coberto": true
+      },
+      {
+        "serie": "S",
+        "origem": "2026-04-01",
+        "data": "2026-04-03",
+        "coberto": false
+      },
+      {
+        "serie": "S",
+        "origem": "2026-04-01",
+        "data": "2026-04-04",
+        "coberto": false
+      },
+      {
+        "serie": "S",
+        "origem": "2026-04-01",
+        "data": "2026-04-05",
+        "coberto": false
+      },
+      {
+        "serie": "S",
+        "origem": "2026-04-01",
+        "data": "2026-04-06",
+        "coberto": false
+      },
+      {
+        "serie": "S",
+        "origem": "2026-04-01",
+        "data": "2026-04-07",
+        "coberto": true
+      },
+      {
+        "serie": "SE",
+        "origem": "2026-04-01",
+        "data": "2026-04-01",
+        "coberto": true
+      },
+      {
+        "serie": "SE",
+        "origem": "2026-04-01",
+        "data": "2026-04-02",
+        "coberto": true
+      },
+      {
+        "serie": "SE",
+        "origem": "2026-04-01",
+        "data": "2026-04-03",
+        "coberto": false
+      },
+      {
+        "serie": "SE",
+        "origem": "2026-04-01",
+        "data": "2026-04-04",
+        "coberto": true
+      },
+      {
+        "serie": "SE",
+        "origem": "2026-04-01",
+        "data": "2026-04-05",
+        "coberto": true
+      },
+      {
+        "serie": "SE",
+        "origem": "2026-04-01",
+        "data": "2026-04-06",
+        "coberto": true
+      },
+      {
+        "serie": "SE",
+        "origem": "2026-04-01",
+        "data": "2026-04-07",
+        "coberto": true
+      },
+      {
+        "serie": "N",
+        "origem": "2026-07-01",
+        "data": "2026-07-01",
+        "coberto": true
+      },
+      {
+        "serie": "N",
+        "origem": "2026-07-01",
+        "data": "2026-07-02",
+        "coberto": true
+      },
+      {
+        "serie": "N",
+        "origem": "2026-07-01",
+        "data": "2026-07-03",
+        "coberto": true
+      },
+      {
+        "serie": "N",
+        "origem": "2026-07-01",
+        "data": "2026-07-04",
+        "coberto": true
+      },
+      {
+        "serie": "N",
+        "origem": "2026-07-01",
+        "data": "2026-07-05",
+        "coberto": true
+      },
+      {
+        "serie": "N",
+        "origem": "2026-07-01",
+        "data": "2026-07-06",
+        "coberto": true
+      },
+      {
+        "serie": "N",
+        "origem": "2026-07-01",
+        "data": "2026-07-07",
+        "coberto": true
+      },
+      {
+        "serie": "NE",
+        "origem": "2026-07-01",
+        "data": "2026-07-01",
+        "coberto": true
+      },
+      {
+        "serie": "NE",
+        "origem": "2026-07-01",
+        "data": "2026-07-02",
+        "coberto": true
+      },
+      {
+        "serie": "NE",
+        "origem": "2026-07-01",
+        "data": "2026-07-03",
+        "coberto": true
+      },
+      {
+        "serie": "NE",
+        "origem": "2026-07-01",
+        "data": "2026-07-04",
+        "coberto": true
+      },
+      {
+        "serie": "NE",
+        "origem": "2026-07-01",
+        "data": "2026-07-05",
+        "coberto": true
+      },
+      {
+        "serie": "NE",
+        "origem": "2026-07-01",
+        "data": "2026-07-06",
+        "coberto": true
+      },
+      {
+        "serie": "NE",
+        "origem": "2026-07-01",
+        "data": "2026-07-07",
+        "coberto": true
+      },
+      {
+        "serie": "S",
+        "origem": "2026-07-01",
+        "data": "2026-07-01",
+        "coberto": true
+      },
+      {
+        "serie": "S",
+        "origem": "2026-07-01",
+        "data": "2026-07-02",
+        "coberto": true
+      },
+      {
+        "serie": "S",
+        "origem": "2026-07-01",
+        "data": "2026-07-03",
+        "coberto": true
+      },
+      {
+        "serie": "S",
+        "origem": "2026-07-01",
+        "data": "2026-07-04",
+        "coberto": true
+      },
+      {
+        "serie": "S",
+        "origem": "2026-07-01",
+        "data": "2026-07-05",
+        "coberto": true
+      },
+      {
+        "serie": "S",
+        "origem": "2026-07-01",
+        "data": "2026-07-06",
+        "coberto": true
+      },
+      {
+        "serie": "S",
+        "origem": "2026-07-01",
+        "data": "2026-07-07",
+        "coberto": true
+      },
+      {
+        "serie": "SE",
+        "origem": "2026-07-01",
+        "data": "2026-07-01",
+        "coberto": true
+      },
+      {
+        "serie": "SE",
+        "origem": "2026-07-01",
+        "data": "2026-07-02",
+        "coberto": true
+      },
+      {
+        "serie": "SE",
+        "origem": "2026-07-01",
+        "data": "2026-07-03",
+        "coberto": true
+      },
+      {
+        "serie": "SE",
+        "origem": "2026-07-01",
+        "data": "2026-07-04",
+        "coberto": true
+      },
+      {
+        "serie": "SE",
+        "origem": "2026-07-01",
+        "data": "2026-07-05",
+        "coberto": true
+      },
+      {
+        "serie": "SE",
+        "origem": "2026-07-01",
+        "data": "2026-07-06",
+        "coberto": true
+      },
+      {
+        "serie": "SE",
+        "origem": "2026-07-01",
+        "data": "2026-07-07",
+        "coberto": true
+      },
+      {
+        "serie": "N",
+        "origem": "2026-10-01",
+        "data": "2026-10-01",
+        "coberto": true
+      },
+      {
+        "serie": "N",
+        "origem": "2026-10-01",
+        "data": "2026-10-02",
+        "coberto": true
+      },
+      {
+        "serie": "N",
+        "origem": "2026-10-01",
+        "data": "2026-10-03",
+        "coberto": true
+      },
+      {
+        "serie": "N",
+        "origem": "2026-10-01",
+        "data": "2026-10-04",
+        "coberto": true
+      },
+      {
+        "serie": "N",
+        "origem": "2026-10-01",
+        "data": "2026-10-05",
+        "coberto": true
+      },
+      {
+        "serie": "N",
+        "origem": "2026-10-01",
+        "data": "2026-10-06",
+        "coberto": true
+      },
+      {
+        "serie": "N",
+        "origem": "2026-10-01",
+        "data": "2026-10-07",
+        "coberto": true
+      },
+      {
+        "serie": "NE",
+        "origem": "2026-10-01",
+        "data": "2026-10-01",
+        "coberto": true
+      },
+      {
+        "serie": "NE",
+        "origem": "2026-10-01",
+        "data": "2026-10-02",
+        "coberto": true
+      },
+      {
+        "serie": "NE",
+        "origem": "2026-10-01",
+        "data": "2026-10-03",
+        "coberto": true
+      },
+      {
+        "serie": "NE",
+        "origem": "2026-10-01",
+        "data": "2026-10-04",
+        "coberto": true
+      },
+      {
+        "serie": "NE",
+        "origem": "2026-10-01",
+        "data": "2026-10-05",
+        "coberto": true
+      },
+      {
+        "serie": "NE",
+        "origem": "2026-10-01",
+        "data": "2026-10-06",
+        "coberto": true
+      },
+      {
+        "serie": "NE",
+        "origem": "2026-10-01",
+        "data": "2026-10-07",
+        "coberto": true
+      },
+      {
+        "serie": "S",
+        "origem": "2026-10-01",
+        "data": "2026-10-01",
+        "coberto": true
+      },
+      {
+        "serie": "S",
+        "origem": "2026-10-01",
+        "data": "2026-10-02",
+        "coberto": true
+      },
+      {
+        "serie": "S",
+        "origem": "2026-10-01",
+        "data": "2026-10-03",
+        "coberto": true
+      },
+      {
+        "serie": "S",
+        "origem": "2026-10-01",
+        "data": "2026-10-04",
+        "coberto": true
+      },
+      {
+        "serie": "S",
+        "origem": "2026-10-01",
+        "data": "2026-10-05",
+        "coberto": true
+      },
+      {
+        "serie": "S",
+        "origem": "2026-10-01",
+        "data": "2026-10-06",
+        "coberto": true
+      },
+      {
+        "serie": "S",
+        "origem": "2026-10-01",
+        "data": "2026-10-07",
+        "coberto": true
+      },
+      {
+        "serie": "SE",
+        "origem": "2026-10-01",
+        "data": "2026-10-01",
+        "coberto": false
+      },
+      {
+        "serie": "SE",
+        "origem": "2026-10-01",
+        "data": "2026-10-02",
+        "coberto": true
+      },
+      {
+        "serie": "SE",
+        "origem": "2026-10-01",
+        "data": "2026-10-03",
+        "coberto": true
+      },
+      {
+        "serie": "SE",
+        "origem": "2026-10-01",
+        "data": "2026-10-04",
+        "coberto": false
+      },
+      {
+        "serie": "SE",
+        "origem": "2026-10-01",
+        "data": "2026-10-05",
+        "coberto": true
+      },
+      {
+        "serie": "SE",
+        "origem": "2026-10-01",
+        "data": "2026-10-06",
+        "coberto": true
+      },
+      {
+        "serie": "SE",
+        "origem": "2026-10-01",
+        "data": "2026-10-07",
+        "coberto": true
+      }
+    ]
+  }
+}

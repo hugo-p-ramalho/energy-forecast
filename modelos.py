@@ -77,10 +77,15 @@ def score(batch, models):
             **{name: metrics(y, model.predict(x)) for name,model in models.items()}}
 
 
+def validation_dates(delay):
+    return VALIDATION[0], min(VALIDATION[1], HOLDOUT[0]-(delay+1)*DAY)
+
+
 def experiment(values, delay):
     begin = min(values)
     train = sample(values, begin, VALIDATION[0]-(delay+1)*DAY, delay)
-    validation = sample(values, *VALIDATION, delay)
+    validation_window = validation_dates(delay)
+    validation = sample(values, *validation_window, delay)
     val_scores = score(validation, fit_models(*train[:2]))
     chosen = min(val_scores, key=lambda key: val_scores[key]["mae"])
     baseline = min(METHODS, key=lambda key: val_scores[key]["mae"])
@@ -90,6 +95,9 @@ def experiment(values, delay):
     gain = 1 - final_scores[chosen]["mae"] / final_scores[baseline]["mae"]
     return dict(escolhido_2025=chosen, referencia_2025=baseline,
                 origens_validacao=len(validation[1])//7, origens_teste=len(final[1])//7,
+                fim_validacao=validation_window[1].isoformat(),
+                origens_validacao_descartadas=(validation_window[1]-validation_window[0]).days-5-len(validation[1])//7,
+                origens_teste_descartadas=(HOLDOUT[1]-HOLDOUT[0]).days-5-len(final[1])//7,
                 validacao=val_scores, teste=final_scores, ganho_mae_relativo=gain)
 
 

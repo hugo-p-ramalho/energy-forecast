@@ -1,0 +1,39 @@
+"""Auditoria amostral do mesmo cálculo de intervalos usado no serviço."""
+import argparse
+from datetime import date, timedelta
+import json
+from pathlib import Path
+
+from series import read
+from servico import forecasts
+
+ORIGINS = [date(2026, month, 1) for month in (1, 4, 7, 10)]
+
+
+def audit(records):
+    reports = {}
+    for delay in (0, 1):
+        measurements = []
+        for first in ORIGINS:
+            known = first - timedelta(days=delay + 1)
+            rows = ["serie,data,valor\n"]
+            rows.extend(f"{name},{day},{value}\n" for (name, day), value in records.items()
+                        if day <= known)
+            snapshot = forecasts("".join(rows).encode(), delay)
+            for name, result in snapshot.items():
+                for point in result["previsao"]:
+                    value = records[name, date.fromisoformat(point["data"])]
+                    measurements.append(dict(
+                        serie=name, origem=first.isoformat(), data=point["data"],
+                        coberto=point["inferior"] <= value <= point["superior"]))
+        reports[delay] = dict(total=len(measurements),
+                              cobertos=sum(m["coberto"] for m in measurements),
+                              casos=measurements)
+    return reports
+
+
+if __name__ == "__main__":
+    cli = argparse.ArgumentParser()
+    cli.add_argument("csv", type=Path)
+    args = cli.parse_args()
+    print(json.dumps(audit(read(args.csv.read_bytes())), indent=2))

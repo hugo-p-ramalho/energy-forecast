@@ -104,7 +104,7 @@ O serviço recarrega o manifesto em consultas seguintes. Se uma atualização fi
 
 A API apresenta opcionalmente uma faixa nominal de 90% por horizonte. Usa os quantis de resíduos de uma janela recente de 90 dias, com ajuste feito antes da janela. Quando não há pelo menos 30 origens completas para calibração ou histórico mínimo, omite a faixa. O gráfico mostra a banda e a tabela apresenta seus limites.
 
-Para auditoria retrospectiva, `python intervalos.py serie-ons-2026.csv` usa todo o ano de 2025 para calibrar e janeiro a novembro de 2026 para medir. Esse experimento usa outra janela de calibração e não certifica a cobertura das faixas do serviço. Nas quatro séries e nos dois cenários de atraso, a cobertura observada ficou entre **85,63% e 92,16%**. O relatório traz cobertura, largura e viés por horizonte, além de MAE em feriados nacionais fixos, fins de semana e picos definidos pelo P95 de treino. Feriados móveis, estaduais e municipais ficam fora desse recorte.
+Para auditoria retrospectiva, `python intervalos.py serie-ons-2026.csv` usa todo o ano de 2025 para calibrar e janeiro a novembro de 2026 para medir. Esse experimento usa outra janela de calibração e não certifica a cobertura das faixas do serviço. Nas quatro séries e nos dois cenários de atraso, a cobertura observada ficou entre **85,63% e 92,12%**. O relatório traz cobertura, largura e viés por horizonte, além de MAE em feriados nacionais fixos, fins de semana e picos definidos pelo P95 de treino. Feriados móveis, estaduais e municipais ficam fora desse recorte.
 
 ## Lote, Docker e testes
 
@@ -124,3 +124,13 @@ docker run --rm --read-only -p 127.0.0.1:8000:8000 energy-forecast
 ```
 
 A imagem usa o CSV sintético por padrão e usuário sem privilégios. Para usar um snapshot próprio, monte o diretório de dados somente para leitura e aponte ENERGY_SNAPSHOT para ativo.json dentro do contêiner. A imagem foi construída. O daemon Docker desta nuvem não criou a camada do contêiner por falta de espaço. Extraí as camadas da própria imagem e executei seus binários e aplicativo em isolamento de sistema de arquivos somente leitura, com UID 10001. Com o CSV real do ONS montado, confirmei saúde HTTP, 401 sem chave, 28 previsões em lote com faixa e acesso ao painel. Esse teste valida os arquivos da imagem. O GitHub Actions confirmou depois o build, a inicialização do contêiner e a consulta HTTP usando o CSV de demonstração. [Ver execução](https://github.com/hugo-p-ramalho/energy-forecast/actions/runs/52150338426).
+
+### Revisão independente e recuperação
+
+A revisão de Ciência de Dados, Backend e DevOps identificou correções no corte temporal, na validação de snapshots, nas credenciais do cliente e no teste de contêiner. No cenário de atraso de um dia, a seleção e a calibração de referência encerram em 30/12/2025, antes da primeira origem de 2026. Os ganhos de MAE ficaram iguais após o ajuste. O relatório registra também as origens descartadas.
+
+O cliente Python restringe a chave ao pedido original. Para montar snapshots no Docker, mantenha o arquivo privado e dê leitura ao grupo efetivo do contêiner (GID 10001 por padrão) usando `snapshots.py --leitura-grupo`, grupo do diretório e permissões de travessia adequados. Com rootless Docker, considere o mapeamento de grupos. O modo padrão do manifesto é 0600. O modo opcional é 0640. O CI testa um manifesto sintético montado e confirma autenticação, lote e UID não privilegiado.
+
+Se ativo.json estiver corrompido, selecione um manifesto já validado da pasta versoes. Copie para um arquivo temporário no mesmo diretório com permissões adequadas e renomeie-o sobre ativo.json. Para recuar para dados anteriores, reinicie o serviço após a troca. Uma instância em execução rejeita o retrocesso para proteger a versão que está atendendo.
+
+A auditoria do cálculo efetivamente usado no serviço, com a janela móvel de 90 dias, pode ser reproduzida com `python auditar_servico.py serie-ons-2026.csv`. Foram quatro origens retrospectivas (1º de janeiro, abril, julho e outubro de 2026) e quatro subsistemas. Sem atraso, a faixa cobriu **85 de 112** observações (75,9%). Com atraso de um dia, cobriu **90 de 112** (80,4%). Essas faixas são experimentais. A amostra é pequena e os 90% são nominais. Revise a cobertura em dados futuros antes de usar as faixas para decisões.

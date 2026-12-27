@@ -7,19 +7,19 @@ from urllib.request import Request, urlopen
 
 
 def consultar(base, serie, chave=None, timeout=10):
-    headers = {"X-API-Key": chave} if chave else {}
-    request = Request(base.rstrip("/") + "/v1/previsoes/" + quote(serie, safe=""),
-                      headers=headers)
+    request = Request(base.rstrip("/") + "/v1/previsoes/" + quote(serie, safe=""))
+    if chave:
+        request.add_unredirected_header("X-API-Key", chave)
     with urlopen(request, timeout=timeout) as response:
         return json.load(response)
 
 
 def consultar_lote(base, series, chave=None, timeout=10):
     headers = {"Content-Type": "application/json"}
-    if chave:
-        headers["X-API-Key"] = chave
     request = Request(base.rstrip("/") + "/v1/previsoes/lote", headers=headers,
                       data=json.dumps({"series": list(series)}).encode())
+    if chave:
+        request.add_unredirected_header("X-API-Key", chave)
     with urlopen(request, timeout=timeout) as response:
         return json.load(response)
 

@@ -13,3 +13,5 @@ Atualização de operação: ativação atômica e histórico de snapshots, fall
 Verificação final: executamos o conteúdo da imagem extraída em isolamento somente leitura como UID 10001. Com CSV real do ONS, saúde 200, acesso sem chave 401, lote autenticado de 28 previsões com faixas e painel 200. O Docker local ainda apresenta falta de espaço ao criar a camada do contêiner. Repositório remoto energy-forecast inexistente e integração recusou sua criação.
 
 Publicação concluída no GitHub. A execução 52150338426 do commit 92fbebb passou nos testes, build Docker, inicialização e consulta HTTP. A alteração posterior é apenas de documentação.
+
+Revisão independente: Ciência de Dados, Backend e DevOps. Corrigimos o corte de seleção/calibração sob atraso, a validação completa do manifesto, a retenção da chave na origem e a leitura por grupo no Docker. O CI passou a exigir 401 sem chave, consulta em lote, painel e UID 10001 com manifesto montado somente para leitura. A auditoria das faixas móveis cobriu 85/112 sem atraso e 90/112 com atraso. Doze testes locais passaram.

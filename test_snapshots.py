@@ -1,3 +1,4 @@
+import json
 from datetime import date, timedelta
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -46,8 +47,20 @@ class SnapshotTest(unittest.TestCase):
                     self.assertEqual(new["versao_dados"], next_version)
                     self.assertLessEqual(new["previsao"][0]["inferior"],
                                          new["previsao"][0]["superior"])
+                    original = manifest.read_text()
+                    corrupt = json.loads(original)
+                    corrupt["series"]["estoque"]["previsao"][0]["data"] = "invalido"
+                    manifest.write_text(json.dumps(corrupt))
+                    bad = client.get("/v1/previsoes/estoque", headers=headers)
+                    self.assertEqual(bad.status_code, 200)
+                    self.assertEqual(bad.json()["versao_dados"], next_version)
+                    self.assertFalse(bad.json()["atualizacao_ok"])
                     manifest.write_text("{")
                     response = client.post(endpoint, headers=headers, json=query).json()
                     self.assertEqual(response["previsoes"][0]["versao_dados"], next_version)
                     self.assertFalse(response["previsoes"][0]["atualizacao_ok"])
                     self.assertEqual(client.get("/health").json(), {"status":"degradado"})
+                    restored = manifest.with_suffix(".restaurado")
+                    restored.write_text(original)
+                    restored.replace(manifest)
+                    self.assertEqual(client.get("/health").json(), {"status":"ok"})

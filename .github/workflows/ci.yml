@@ -21,7 +21,16 @@ jobs:
       - run: node --check web/app.js
       - run: docker build -t energy-ci .
       - run: |
-          docker run --rm -d --name energy-ci -p 127.0.0.1:8000:8000 energy-ci
+          python snapshots.py exemplos/estoque.csv --diretorio ci-snapshots --leitura-grupo
+          sudo chgrp 10001 ci-snapshots ci-snapshots/ativo.json
+          chmod 750 ci-snapshots
+          docker run --rm --read-only -d --name energy-ci -p 127.0.0.1:8000:8000 \
+            --mount type=bind,src="$PWD/ci-snapshots",dst=/snapshots,readonly \
+            -e ENERGY_SNAPSHOT=/snapshots/ativo.json -e ENERGY_API_KEY=ci-synthetic \
+            -e ENERGY_REQUIRE_KEY=1 energy-ci
           trap 'docker stop energy-ci' EXIT
           curl --fail --retry 5 --retry-all-errors http://127.0.0.1:8000/health
-          python cliente.py estoque
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8000/v1/previsoes/estoque)" = 401
+          curl --fail http://127.0.0.1:8000/painel/ > /dev/null
+          python -c 'from cliente import consultar_lote; p=consultar_lote("http://127.0.0.1:8000", ["estoque"], "ci-synthetic")["previsoes"][0]; assert len(p["previsao"]) == 7 and p["serie"] == "estoque"'
+          test "$(docker exec energy-ci id -u)" = 10001

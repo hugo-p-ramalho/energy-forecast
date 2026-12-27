@@ -13,7 +13,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from servico import forecasts
-from snapshots import load_snapshot
+from snapshots import SeriesSnapshot, load_snapshot
 
 KEY_HEADER = APIKeyHeader(name="X-API-Key", auto_error=False)
 ROOT = Path(__file__).resolve().parent
@@ -23,26 +23,7 @@ class BatchRequest(BaseModel):
     series: Annotated[list[str], Field(min_length=1, max_length=30)]
 
 
-class Point(BaseModel):
-    data: date
-    valor: float
-
-
-class Prediction(Point):
-    inferior: float | None = None
-    superior: float | None = None
-
-
-class ForecastResponse(BaseModel):
-    serie: str
-    modelo: str
-    versao_dados: str
-    ultimo_observado: date
-    atraso_dias: int
-    observado: list[Point]
-    previsao: list[Prediction]
-    gerado_em: datetime
-    intervalo_nominal: float | None = None
+class ForecastResponse(SeriesSnapshot):
     unidade: str
     idade_dados_dias: int
     desatualizada: bool
@@ -90,7 +71,7 @@ def create_app(path=None, delay=None, key=None):
                     bundle = candidate
                     seen = stamp
                 return bundle, True
-            except (OSError, KeyError, TypeError, ValueError):
+            except (OSError, KeyError, TypeError, ValueError, OverflowError):
                 return bundle, False
 
     def serialize(row, active, update_ok):

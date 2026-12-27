@@ -7,7 +7,7 @@ from pathlib import Path
 
 import numpy as np
 
-from modelos import DAY, HOLDOUT, VALIDATION, fit_ridge, sample
+from modelos import DAY, HOLDOUT, VALIDATION, fit_ridge, sample, validation_dates
 from series import read
 
 
@@ -22,7 +22,7 @@ def residual_bands(errors):
 def audit(values, delay):
     start = min(values)
     train = sample(values, start, VALIDATION[0]-(delay+1)*DAY, delay)
-    x, y, _ = sample(values, *VALIDATION, delay)
+    x, y, _ = sample(values, *validation_dates(delay), delay)
     bands = residual_bands(y-fit_ridge(*train[:2]).predict(x))
     train_final = sample(values, start, HOLDOUT[0]-(delay+1)*DAY, delay)
     x, y, _ = sample(values, *HOLDOUT, delay)
