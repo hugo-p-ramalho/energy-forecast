@@ -86,3 +86,41 @@ Em outro terminal, execute `python cliente.py estoque`. Outros sistemas podem im
 - Para executar os testes, instale httpx==0.28.1 além dos requisitos da API e rode `python -m unittest`.
 
 O modelo foi validado nas séries e no período descritos na etapa 3. Ao trocar de domínio, refaça a seleção e a avaliação temporal. O exemplo sintético valida o contrato de integração.
+
+## Operação e atualização segura
+
+Use o modo snapshot para manter histórico e atualizar o serviço sem reiniciar.
+
+```sh
+python snapshots.py serie-ons-2026.csv --diretorio snapshots --atraso 1
+ENERGY_SNAPSHOT=snapshots/ativo.json ENERGY_UNIT='MW médios' python -m uvicorn api:create_app --factory --host 127.0.0.1
+```
+
+O operador deve obter os CSVs oficiais e normalizá-los antes de executar a atualização. Use um único processo escritor por diretório. A ativação troca atomicamente o manifesto, rejeita séries removidas e datas retroativas e arquiva os bytes do CSV por hash e cada manifesto por horário de importação. Preserve também o relatório de cobertura de cada coleta para rastrear os arquivos da fonte. O timestamp informa quando o projeto importou a versão. A data de publicação original pelo ONS continua desconhecida.
+
+O serviço recarrega o manifesto em consultas seguintes. Se uma atualização ficar ilegível ou remover séries, continua servindo o último snapshot válido em memória com atualizacao_ok=false e desatualizada=true. Uma inicialização nova exige um manifesto válido. Para reversão intencional, restaure uma versão arquivada e reinicie o serviço. Trate previsões desatualizadas como inadequadas para consumo automático. O limite ENERGY_MAX_AGE_DAYS tem padrão 2, com datas avaliadas no UTC−3. A previsão também fica marcada quando o primeiro horizonte já passou.
+
+## Faixas e auditoria
+
+A API apresenta opcionalmente uma faixa nominal de 90% por horizonte. Usa os quantis de resíduos de uma janela recente de 90 dias, com ajuste feito antes da janela. Quando não há pelo menos 30 origens completas para calibração ou histórico mínimo, omite a faixa. O gráfico mostra a banda e a tabela apresenta seus limites.
+
+Para auditoria retrospectiva, `python intervalos.py serie-ons-2026.csv` usa todo o ano de 2025 para calibrar e janeiro a novembro de 2026 para medir. Esse experimento usa outra janela de calibração e não certifica a cobertura das faixas do serviço. Nas quatro séries e nos dois cenários de atraso, a cobertura observada ficou entre **85,63% e 92,16%**. O relatório traz cobertura, largura e viés por horizonte, além de MAE em feriados nacionais fixos, fins de semana e picos definidos pelo P95 de treino. Feriados móveis, estaduais e municipais ficam fora desse recorte.
+
+## Lote, Docker e testes
+
+POST /v1/previsoes/lote recebe até 30 identificadores. A resposta preserva a ordem solicitada e usa uma única versão dos dados. Se uma série estiver ausente, a solicitação retorna 404. O cliente Python oferece consultar_lote e o OpenAPI documenta o corpo das previsões.
+
+```sh
+curl --fail http://127.0.0.1:8000/v1/previsoes/lote \
+  -H 'Content-Type: application/json' \
+  -d '{"series":["N","NE","S","SE"]}'
+```
+
+Inclua X-API-Key se o serviço exigir autenticação. Em 120 chamadas locais ao endpoint, com quatro clientes concorrentes e quatro séries por chamada, a mediana foi de 5,65 ms e o P95 de 8,44 ms. Reproduza com `python benchmark_api.py N NE S SE`. A medição exclui o treinamento offline e a rede externa.
+
+```sh
+docker build -t energy-forecast .
+docker run --rm --read-only -p 127.0.0.1:8000:8000 energy-forecast
+```
+
+A imagem usa o CSV sintético por padrão e usuário sem privilégios. Para usar um snapshot próprio, monte o diretório de dados somente para leitura e aponte ENERGY_SNAPSHOT para ativo.json dentro do contêiner. A imagem foi construída. A execução no Docker desta nuvem foi bloqueada por falta de espaço na camada gravável. O workflow incluído roda testes, build e consulta HTTP quando executado no GitHub.

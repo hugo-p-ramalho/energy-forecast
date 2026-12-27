@@ -1,0 +1,7 @@
+{
+  "requisicoes": 120,
+  "clientes": 4,
+  "series_por_lote": 4,
+  "mediana_ms": 5.647,
+  "p95_ms": 8.436
+}

@@ -1,0 +1,27 @@
+name: Energy Forecast CI
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements-api.txt httpx==0.28.1
+      - run: python -m unittest -v
+      - run: node --check web/app.js
+      - run: docker build -t energy-ci .
+      - run: |
+          docker run --rm -d --name energy-ci -p 127.0.0.1:8000:8000 energy-ci
+          trap 'docker stop energy-ci' EXIT
+          curl --fail --retry 5 --retry-all-errors http://127.0.0.1:8000/health
+          python cliente.py estoque

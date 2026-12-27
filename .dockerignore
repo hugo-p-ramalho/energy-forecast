@@ -1,0 +1,13 @@
+**
+!requirements*.txt
+!api.py
+!forecast.py
+!intervalos.py
+!modelos.py
+!series.py
+!servico.py
+!snapshots.py
+!web/
+!web/**
+!exemplos/
+!exemplos/estoque.csv

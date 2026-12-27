@@ -18,11 +18,14 @@ function plot(observed, predicted, unit) {
   const combined = [...observed, ...predicted];
   const dates = combined.map(point => Date.parse(point.data));
   const amounts = combined.map(point => point.valor);
-  const lo = Math.min(...amounts);
-  const hi = Math.max(...amounts);
+  const bands = predicted.every(point => Number.isFinite(point.inferior) && Number.isFinite(point.superior));
+  const bounds = bands ? predicted.flatMap(point => [point.inferior,point.superior]) : [];
+  const lo = Math.min(...amounts,...bounds);
+  const hi = Math.max(...amounts,...bounds);
+  const vertical = value => 218 - 190 * (value - lo) / (hi - lo || 1);
   const coords = amounts.map((value,i) => [
     66 + 710 * (dates[i] - dates[0]) / (dates.at(-1) - dates[0]),
-    218 - 190 * (value - lo) / (hi - lo || 1)
+    vertical(value)
   ]);
   function element(tag, attrs, text) {
     const node = document.createElementNS("http://www.w3.org/2000/svg",tag);
@@ -33,6 +36,12 @@ function plot(observed, predicted, unit) {
   for (const [y,value] of [[28,hi],[218,lo]]) {
     element("line",{x1:65,x2:776,y1:y,y2:y,stroke:"#c4d5ca"});
     element("text",{x:5,y:y+5,fill:"#234335","font-size":13},fmt.format(value));
+  }
+  if (bands) {
+    const future = coords.slice(observed.length);
+    const high = predicted.map((p,i) => [future[i][0],vertical(p.superior)]);
+    const low = predicted.map((p,i) => [future[i][0],vertical(p.inferior)]).reverse();
+    element("polygon",{points:[...high,...low].map(x=>x.join(",")).join(" "),fill:"#f5d4c6"});
   }
   for (const [data,color] of [[coords.slice(0,observed.length),"#215b43"],
                              [coords.slice(observed.length),"#ac4528"]]) {
@@ -56,10 +65,13 @@ async function show() {
     const row = table.insertRow();
     row.insertCell().textContent = point.data;
     row.insertCell().textContent = fmt.format(point.valor);
+    row.insertCell().textContent = point.inferior == null ? "—" :
+      fmt.format(point.inferior) + " a " + fmt.format(point.superior);
   });
   plot(data.observado,data.previsao,data.unidade);
   $("section").hidden = false;
-  status("Última observação: " + data.ultimo_observado + " · Modelo " + data.modelo);
+  status((data.desatualizada ? "Previsão desatualizada. " : "") +
+    "Última observação: " + data.ultimo_observado + " · Modelo " + data.modelo);
 }
 
 async function load() {

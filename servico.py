@@ -1,8 +1,9 @@
 """Prepara previsões de sete dias sobre um snapshot diário."""
 from collections import defaultdict
-from datetime import timedelta
+from datetime import datetime, timedelta, timezone
 from hashlib import sha256
 
+from intervalos import residual_bands
 from modelos import DAY, features, fit_ridge, sample
 from series import read
 
@@ -15,6 +16,7 @@ def forecasts(raw, delay=0):
     for (name, day), value in read(raw).items():
         groups[name][day] = value
     result = {}
+    generated = datetime.now(timezone.utc).isoformat()
     for name, values in groups.items():
         known = max(values)
         first = known + (delay + 1) * DAY
@@ -25,12 +27,29 @@ def forecasts(raw, delay=0):
         except KeyError as exc:
             raise ValueError(f"Histórico recente insuficiente para {name}") from exc
         estimates = fit_ridge(x, y).predict(future)
+        bounds = None
+        calibration_start = known - 89 * DAY
+        if (known-min(values)).days >= 180:
+            try:
+                train = sample(values, min(values), calibration_start-(delay+1)*DAY, delay)
+                cx, cy, _ = sample(values, calibration_start, known, delay)
+                if len(cy) >= 30 * 7:
+                    bounds = residual_bands(cy-fit_ridge(*train[:2]).predict(cx))
+            except ValueError:
+                bounds = None
+        prediction = []
+        for i, (day, value) in enumerate(zip(days, estimates)):
+            row = {"data": day.isoformat(), "valor": float(value)}
+            if bounds is not None:
+                row.update(inferior=float(value+bounds[i, 0]),
+                           superior=float(value+bounds[i, 1]))
+            prediction.append(row)
         result[name] = {
             "serie": name, "modelo": "ridge-v1", "versao_dados": version,
             "ultimo_observado": known.isoformat(), "atraso_dias": delay,
             "observado": [{"data": day.isoformat(), "valor": values[day]}
                           for day in sorted(values)[-14:]],
-            "previsao": [{"data": day.isoformat(), "valor": float(value)}
-                         for day, value in zip(days, estimates)],
+            "gerado_em": generated, "intervalo_nominal": .90 if bounds is not None else None,
+            "previsao": prediction,
         }
     return result

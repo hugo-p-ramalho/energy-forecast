@@ -14,6 +14,16 @@ def consultar(base, serie, chave=None, timeout=10):
         return json.load(response)
 
 
+def consultar_lote(base, series, chave=None, timeout=10):
+    headers = {"Content-Type": "application/json"}
+    if chave:
+        headers["X-API-Key"] = chave
+    request = Request(base.rstrip("/") + "/v1/previsoes/lote", headers=headers,
+                      data=json.dumps({"series": list(series)}).encode())
+    with urlopen(request, timeout=timeout) as response:
+        return json.load(response)
+
+
 if __name__ == "__main__":
     cli = argparse.ArgumentParser()
     cli.add_argument("serie")
