@@ -1,0 +1,43 @@
+name: Coleta prospectiva ONS
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 12 * * *'
+permissions:
+  actions: read
+  contents: read
+concurrency:
+  group: coleta-ons
+  cancel-in-progress: false
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements-api.txt
+      - name: Recuperar histórico de previsões
+        run: |
+          previous=$(gh run list --workflow coleta-ons.yml --status success --branch "$GITHUB_REF_NAME" --limit 1 --json databaseId --jq '.[0].databaseId // empty')
+          if [ -n "$previous" ]; then
+            gh run download "$previous" --name ons-prospectivo --dir local/prospectivo
+          fi
+      - name: Coletar e avaliar
+        run: |
+          mkdir -p local/prospectivo
+          python rotina_ons.py --diretorio local/prospectivo --artefato local/artefato
+      - uses: actions/upload-artifact@v6
+        with:
+          name: ons-prospectivo
+          retention-days: 30
+          path: local/artefato/
+          if-no-files-found: error

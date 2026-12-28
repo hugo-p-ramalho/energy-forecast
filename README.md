@@ -143,7 +143,7 @@ python acompanhar_ons.py avaliar --diretorio local/prospectivo --observado serie
 python acompanhar_ons.py revisoes serie-antiga.csv serie-recente.csv
 ```
 
-A coleta registra horários UTC e URLs, arquiva os arquivos originais por hash e publica um manifesto datado com as previsões emitidas. A avaliação lê os manifestos arquivados, exclui alvos anteriores ou no mesmo dia da emissão e usa a primeira emissão por subsistema, dia e configuração de atraso. Reporta MAE, viés e cobertura por horizonte. Nenhuma coleta recorrente está ativa. Execute o comando em intervalos regulares no seu ambiente e preserve o diretório privado `local/prospectivo`.
+A coleta registra horários UTC e URLs, arquiva os arquivos originais por hash e publica um manifesto datado com as previsões emitidas. A avaliação lê os manifestos arquivados, exclui alvos anteriores ou no mesmo dia da emissão e usa a primeira emissão por subsistema, dia e configuração de atraso. Reporta MAE, viés e cobertura por horizonte. A rotina também está configurada no workflow Coleta prospectiva ONS para 12:23 UTC. Ele preserva até 30 manifestos e os arquivos de origem das duas coletas mais recentes entre execuções. O GitHub pode atrasar a execução agendada. Para retenção completa, execute o comando no seu ambiente e preserve o diretório privado `local/prospectivo`.
 
 A primeira coleta persistida registrou **4.364 observações** entre 1º de janeiro de 2024 e 26 de dezembro de 2026. Em relação ao CSV anterior, houve quatro dias-subsistema novos, com 4.360 pares comparáveis e nenhuma revisão acima de 0,000001 MW médio. Os 2.920 pares ausentes da coleta nova são de 2022 e 2023, anos fora da seleção. Não há ainda desfechos futuros observados suficientes para métricas prospectivas.
 
@@ -152,3 +152,13 @@ A primeira coleta persistida registrou **4.364 observações** entre 1º de jane
 Em quatro origens retrospectivas, a janela de 180 dias cobriu 95/112 observações em cada cenário. Com 90 dias, foram 85/112 sem atraso e 90/112 com atraso de um dia. A largura média aumentou de 2.932 para 3.043 MW médios sem atraso, e de 2.972 para 3.101 com atraso. O cálculo agrupa os subsistemas e horizontes. Use `python auditar_servico.py serie-ons-2026.csv --janela 180` para reproduzir. O comando de coleta e o de ativação de snapshot aceitam `--janela-calibracao 180`. A API identifica a janela quando há faixa. O padrão continua em 90 dias e a amostra não permite prometer cobertura nominal.
 
 O experimento `python avaliar_calendario.py serie-ons-2026.csv` compara Ridge com e sem indicadores de feriados nacionais fixos e datas móveis, incluindo Carnaval, Sexta-Feira Santa e Corpus Christi. Com seleção em 2025 e teste de 1º a 25 de dezembro de 2026, sob atraso simulado de um dia, os sinais adicionais reduziram o MAE em **2,63% no Norte, 9,32% no Nordeste, 8,30% no Sul e 5,12% no Sudeste/Centro-Oeste**. Foram 19 origens sobrepostas por subsistema. O modelo do serviço permanece o original até confirmação em um período maior. O experimento não usa clima. Uma avaliação climática exige previsões meteorológicas históricas com emissão verificável para cada origem. Temperaturas observadas depois da origem não servem para validar esse cenário.
+
+## Experimento com previsão meteorológica histórica
+
+Usamos a [Previous Runs API da Open-Meteo](https://open-meteo.com/en/docs/previous-runs-api), modelo GFS, em Manaus, Recife, Porto Alegre e São Paulo como aproximações dos subsistemas. Para o dia de horizonte h, usamos a média de 24 previsões horárias com antecedência nominal de h dias. Assim, a última hora nominal de emissão é 23h da véspera do primeiro alvo, no fuso UTC−3. A API fornece a antecedência nominal. Ela não confirma a hora efetiva de chegada de cada arquivo naquele dia.
+
+```sh
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python avaliar_clima.py serie-ons-2026.csv --cache local/clima
+```
+
+Sobre as mesmas origens para ambas as variantes, selecionamos em 2025 e medimos dezembro de 2026. O clima reduziu o MAE no Norte em 16,15% e no Sudeste/Centro-Oeste em 12,45%. No Nordeste o erro aumentou 4,25%, e no Sul aumentou 25,32%. Em 2025, o candidato com clima foi selecionado para Sul e Sudeste/Centro-Oeste. Cada subsistema teve apenas 19 origens de teste em dezembro, já usado em um experimento de calendário. Mantivemos a Ridge do serviço. Os arquivos meteorológicos da execução, identificados por hash no [relatório](resultados-clima.json), não são redistribuídos.

@@ -1,0 +1,343 @@
+{
+  "sha256_carga": "f07594140105c64e5a0a9bc07576d372c9bb72169f177f9e54970fccc641eaa4",
+  "fontes": [
+    {
+      "serie": "N",
+      "ano": 2024,
+      "url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=-3.12&longitude=-60.02&hourly=temperature_2m_previous_day1%2Ctemperature_2m_previous_day2%2Ctemperature_2m_previous_day3%2Ctemperature_2m_previous_day4%2Ctemperature_2m_previous_day5%2Ctemperature_2m_previous_day6%2Ctemperature_2m_previous_day7&models=gfs_seamless&start_date=2024-01-01&end_date=2024-12-31&timezone=America%2FSao_Paulo",
+      "sha256": "23fb29da1cde8cecb450ef6582ced407b607f3d6ebead9d80a3e6dc7ec8ff0ff"
+    },
+    {
+      "serie": "N",
+      "ano": 2025,
+      "url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=-3.12&longitude=-60.02&hourly=temperature_2m_previous_day1%2Ctemperature_2m_previous_day2%2Ctemperature_2m_previous_day3%2Ctemperature_2m_previous_day4%2Ctemperature_2m_previous_day5%2Ctemperature_2m_previous_day6%2Ctemperature_2m_previous_day7&models=gfs_seamless&start_date=2025-01-01&end_date=2025-12-31&timezone=America%2FSao_Paulo",
+      "sha256": "22d22f60588cf4ffdfba826f8d977b5cf08facc7bfe581451f6878b49a723a53"
+    },
+    {
+      "serie": "N",
+      "ano": 2026,
+      "url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=-3.12&longitude=-60.02&hourly=temperature_2m_previous_day1%2Ctemperature_2m_previous_day2%2Ctemperature_2m_previous_day3%2Ctemperature_2m_previous_day4%2Ctemperature_2m_previous_day5%2Ctemperature_2m_previous_day6%2Ctemperature_2m_previous_day7&models=gfs_seamless&start_date=2026-01-01&end_date=2026-12-25&timezone=America%2FSao_Paulo",
+      "sha256": "82cdba989a74afe8eb63745b7999b39274bc99dbb48477dd6ecb8f5846b09121"
+    },
+    {
+      "serie": "NE",
+      "ano": 2024,
+      "url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=-8.05&longitude=-34.88&hourly=temperature_2m_previous_day1%2Ctemperature_2m_previous_day2%2Ctemperature_2m_previous_day3%2Ctemperature_2m_previous_day4%2Ctemperature_2m_previous_day5%2Ctemperature_2m_previous_day6%2Ctemperature_2m_previous_day7&models=gfs_seamless&start_date=2024-01-01&end_date=2024-12-31&timezone=America%2FSao_Paulo",
+      "sha256": "f72b369d4393eab0a08922b7352698365d889574320b9d8c847667a191e6ea4f"
+    },
+    {
+      "serie": "NE",
+      "ano": 2025,
+      "url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=-8.05&longitude=-34.88&hourly=temperature_2m_previous_day1%2Ctemperature_2m_previous_day2%2Ctemperature_2m_previous_day3%2Ctemperature_2m_previous_day4%2Ctemperature_2m_previous_day5%2Ctemperature_2m_previous_day6%2Ctemperature_2m_previous_day7&models=gfs_seamless&start_date=2025-01-01&end_date=2025-12-31&timezone=America%2FSao_Paulo",
+      "sha256": "8bbf988c05242acd3e48fd143d1f29c63aed23793d63febf52a1f07a7b3a5038"
+    },
+    {
+      "serie": "NE",
+      "ano": 2026,
+      "url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=-8.05&longitude=-34.88&hourly=temperature_2m_previous_day1%2Ctemperature_2m_previous_day2%2Ctemperature_2m_previous_day3%2Ctemperature_2m_previous_day4%2Ctemperature_2m_previous_day5%2Ctemperature_2m_previous_day6%2Ctemperature_2m_previous_day7&models=gfs_seamless&start_date=2026-01-01&end_date=2026-12-25&timezone=America%2FSao_Paulo",
+      "sha256": "5440f0499d65d13317847dda1a5725f404ca2c6c533ef4e462d9fc805d299df7"
+    },
+    {
+      "serie": "S",
+      "ano": 2024,
+      "url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=-30.03&longitude=-51.23&hourly=temperature_2m_previous_day1%2Ctemperature_2m_previous_day2%2Ctemperature_2m_previous_day3%2Ctemperature_2m_previous_day4%2Ctemperature_2m_previous_day5%2Ctemperature_2m_previous_day6%2Ctemperature_2m_previous_day7&models=gfs_seamless&start_date=2024-01-01&end_date=2024-12-31&timezone=America%2FSao_Paulo",
+      "sha256": "00fa0dcae6be8112d998d4cc337077cc60e08991698008ced1c23ddfabd034b7"
+    },
+    {
+      "serie": "S",
+      "ano": 2025,
+      "url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=-30.03&longitude=-51.23&hourly=temperature_2m_previous_day1%2Ctemperature_2m_previous_day2%2Ctemperature_2m_previous_day3%2Ctemperature_2m_previous_day4%2Ctemperature_2m_previous_day5%2Ctemperature_2m_previous_day6%2Ctemperature_2m_previous_day7&models=gfs_seamless&start_date=2025-01-01&end_date=2025-12-31&timezone=America%2FSao_Paulo",
+      "sha256": "39083a74d0d0bf6c73387f77a48e5f5753c4619b65aed99d2ae4d6743a773b13"
+    },
+    {
+      "serie": "S",
+      "ano": 2026,
+      "url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=-30.03&longitude=-51.23&hourly=temperature_2m_previous_day1%2Ctemperature_2m_previous_day2%2Ctemperature_2m_previous_day3%2Ctemperature_2m_previous_day4%2Ctemperature_2m_previous_day5%2Ctemperature_2m_previous_day6%2Ctemperature_2m_previous_day7&models=gfs_seamless&start_date=2026-01-01&end_date=2026-12-25&timezone=America%2FSao_Paulo",
+      "sha256": "1055c6fe2027ff3f134b217d001efaeff8b7fea2b3196cb2f25f1cd0a9b6e99b"
+    },
+    {
+      "serie": "SE",
+      "ano": 2024,
+      "url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=-23.55&longitude=-46.63&hourly=temperature_2m_previous_day1%2Ctemperature_2m_previous_day2%2Ctemperature_2m_previous_day3%2Ctemperature_2m_previous_day4%2Ctemperature_2m_previous_day5%2Ctemperature_2m_previous_day6%2Ctemperature_2m_previous_day7&models=gfs_seamless&start_date=2024-01-01&end_date=2024-12-31&timezone=America%2FSao_Paulo",
+      "sha256": "d4b45ec67f4ff7933a6f0bc2e21d3c018ee5dd6d4407f8c27e13990f1179d1dd"
+    },
+    {
+      "serie": "SE",
+      "ano": 2025,
+      "url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=-23.55&longitude=-46.63&hourly=temperature_2m_previous_day1%2Ctemperature_2m_previous_day2%2Ctemperature_2m_previous_day3%2Ctemperature_2m_previous_day4%2Ctemperature_2m_previous_day5%2Ctemperature_2m_previous_day6%2Ctemperature_2m_previous_day7&models=gfs_seamless&start_date=2025-01-01&end_date=2025-12-31&timezone=America%2FSao_Paulo",
+      "sha256": "8ed3acb55aaddc94f8711d507597c75ea3ed963691e0ca110ceaa7b411a323cf"
+    },
+    {
+      "serie": "SE",
+      "ano": 2026,
+      "url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=-23.55&longitude=-46.63&hourly=temperature_2m_previous_day1%2Ctemperature_2m_previous_day2%2Ctemperature_2m_previous_day3%2Ctemperature_2m_previous_day4%2Ctemperature_2m_previous_day5%2Ctemperature_2m_previous_day6%2Ctemperature_2m_previous_day7&models=gfs_seamless&start_date=2026-01-01&end_date=2026-12-25&timezone=America%2FSao_Paulo",
+      "sha256": "1d75fdae928f00dee7f9bb601699cda90f9d0303409981c7480ebdb6462589b6"
+    }
+  ],
+  "series": {
+    "N": {
+      "escolhido_2025": "ridge",
+      "origens_validacao": 358,
+      "origens_teste": 19,
+      "descartadas": {
+        "treino": 19,
+        "validacao": 0,
+        "teste": 0
+      },
+      "validacao": {
+        "ridge": {
+          "mae": 277.1584055480352,
+          "rmse": 335.4267668414474,
+          "mae_horizonte": [
+            269.5989726310793,
+            274.7509302030074,
+            275.35132202682604,
+            276.5685797637748,
+            278.2330411702263,
+            278.2795486084158,
+            287.32644443291684
+          ]
+        },
+        "ridge_clima": {
+          "mae": 293.3673180641918,
+          "rmse": 344.48784296993335,
+          "mae_horizonte": [
+            285.0245090696187,
+            282.59053852234354,
+            289.5431445449487,
+            294.88009239339425,
+            295.1492501387429,
+            298.1308473945909,
+            308.25284438570407
+          ]
+        }
+      },
+      "teste": {
+        "ridge": {
+          "mae": 324.7962542202536,
+          "rmse": 401.13765182958724,
+          "mae_horizonte": [
+            278.78715897057515,
+            287.6655964666721,
+            303.8672656159547,
+            313.8781254956295,
+            301.3096686162261,
+            356.7515875387298,
+            431.3143768379885
+          ]
+        },
+        "ridge_clima": {
+          "mae": 272.3452012639548,
+          "rmse": 365.48993860291,
+          "mae_horizonte": [
+            252.20280753173134,
+            257.61522596992165,
+            258.0512572825273,
+            243.67198219183823,
+            230.7635077373835,
+            288.4835082747639,
+            375.6281198595175
+          ]
+        }
+      }
+    },
+    "NE": {
+      "escolhido_2025": "ridge",
+      "origens_validacao": 358,
+      "origens_teste": 19,
+      "descartadas": {
+        "treino": 19,
+        "validacao": 0,
+        "teste": 0
+      },
+      "validacao": {
+        "ridge": {
+          "mae": 396.4074399471792,
+          "rmse": 501.8262055681876,
+          "mae_horizonte": [
+            383.794315126865,
+            390.78895512620176,
+            397.8839202870854,
+            402.41805435822414,
+            403.26756581740574,
+            400.6892119472324,
+            396.0100569672404
+          ]
+        },
+        "ridge_clima": {
+          "mae": 419.64914735098785,
+          "rmse": 534.7529860897022,
+          "mae_horizonte": [
+            403.65810476165746,
+            410.5754859789684,
+            418.26314770366747,
+            426.77928043328785,
+            428.3331468613818,
+            428.65609535467075,
+            421.27877036327965
+          ]
+        }
+      },
+      "teste": {
+        "ridge": {
+          "mae": 547.8275428888185,
+          "rmse": 759.5193060660845,
+          "mae_horizonte": [
+            557.7366073026876,
+            531.3185787407629,
+            520.7772188833451,
+            473.7372557580388,
+            432.41076540416447,
+            455.98864934801395,
+            862.8237247847168
+          ]
+        },
+        "ridge_clima": {
+          "mae": 571.1064795423028,
+          "rmse": 760.9388435597048,
+          "mae_horizonte": [
+            588.4186084533206,
+            558.4377741539587,
+            517.4360665980172,
+            482.56229847869764,
+            460.36467076778985,
+            497.78581515885776,
+            892.7401231854792
+          ]
+        }
+      }
+    },
+    "S": {
+      "escolhido_2025": "ridge_clima",
+      "origens_validacao": 358,
+      "origens_teste": 19,
+      "descartadas": {
+        "treino": 19,
+        "validacao": 0,
+        "teste": 0
+      },
+      "validacao": {
+        "ridge": {
+          "mae": 783.4920611975839,
+          "rmse": 1053.428003450408,
+          "mae_horizonte": [
+            743.5540537412389,
+            759.3147221420451,
+            778.1766900865779,
+            792.8593592831562,
+            798.4273926361919,
+            798.1344419337905,
+            813.9777685600872
+          ]
+        },
+        "ridge_clima": {
+          "mae": 676.299601002781,
+          "rmse": 899.6737200431222,
+          "mae_horizonte": [
+            617.5706746408226,
+            659.6230467588464,
+            678.8574293765972,
+            695.4339933607005,
+            708.9681139582821,
+            696.750107733594,
+            676.8938411906248
+          ]
+        }
+      },
+      "teste": {
+        "ridge": {
+          "mae": 817.1027183287691,
+          "rmse": 1085.3342219567246,
+          "mae_horizonte": [
+            690.6270918122677,
+            615.0648429015665,
+            615.4140430604239,
+            712.4950353809828,
+            858.59490039689,
+            907.3195805397512,
+            1320.2035342095019
+          ]
+        },
+        "ridge_clima": {
+          "mae": 1023.9605470496631,
+          "rmse": 1315.2442426748764,
+          "mae_horizonte": [
+            847.1926487754987,
+            890.301455311945,
+            898.7125103844446,
+            938.8194109902294,
+            1060.1613171960237,
+            1040.6405273897599,
+            1491.8959592997405
+          ]
+        }
+      }
+    },
+    "SE": {
+      "escolhido_2025": "ridge_clima",
+      "origens_validacao": 358,
+      "origens_teste": 19,
+      "descartadas": {
+        "treino": 19,
+        "validacao": 0,
+        "teste": 0
+      },
+      "validacao": {
+        "ridge": {
+          "mae": 1806.6340023249295,
+          "rmse": 2304.2608746050646,
+          "mae_horizonte": [
+            1717.4456312672219,
+            1755.6114792497528,
+            1775.3381232728914,
+            1830.9566574112084,
+            1869.0329517710911,
+            1882.979814991913,
+            1815.0733583104227
+          ]
+        },
+        "ridge_clima": {
+          "mae": 1479.6591521639407,
+          "rmse": 1971.2952130623503,
+          "mae_horizonte": [
+            1343.1598531734692,
+            1408.7402022941335,
+            1453.3801456716767,
+            1494.6955935007961,
+            1521.273099147689,
+            1558.1010241353658,
+            1578.2641472244536
+          ]
+        }
+      },
+      "teste": {
+        "ridge": {
+          "mae": 2304.848950671284,
+          "rmse": 2957.491696209375,
+          "mae_horizonte": [
+            1963.1500936126356,
+            2089.836572630309,
+            2197.574745237089,
+            2214.157604966958,
+            2389.96939536375,
+            2361.251150805148,
+            2918.003092083102
+          ]
+        },
+        "ridge_clima": {
+          "mae": 2018.0073892531673,
+          "rmse": 2759.8424795345704,
+          "mae_horizonte": [
+            1683.8984275946102,
+            1837.395038655941,
+            1817.5645355979107,
+            1822.9043921587604,
+            1906.5564941636487,
+            2093.8867501838454,
+            2963.8460864174554
+          ]
+        }
+      }
+    }
+  }
+}
