@@ -18,6 +18,7 @@ class Point(BaseModel):
 
 
 class Prediction(Point):
+    referencia_semanal: FiniteFloat | None = None
     inferior: FiniteFloat | None = None
     superior: FiniteFloat | None = None
 

@@ -5,13 +5,15 @@ import json
 from pathlib import Path
 from shutil import copyfile
 
-from acompanhar_ons import BRT, collect, score
+from acompanhar_ons import BRT, collect, revisions, score
 from series import read
 from snapshots import load_snapshot
 
 
 def run(directory):
     year = datetime.now(BRT).year
+    current = directory / "ativo.json"
+    previous = load_snapshot(current) if current.exists() else None
     bundle = collect(range(year-2, year+1), directory, delay=1)
     # Score against the shared availability cutoff of this observation vintage.
     raw = (directory/"originais"/f"{bundle['sha256']}.csv").read_bytes()
@@ -20,8 +22,34 @@ def run(directory):
                 for row in bundle["series"].values())
     manifests = sorted((directory/"versoes").glob("*.json"))
     report = score((load_snapshot(path) for path in manifests), actual, as_of)
+    comparison = None
+    if previous:
+        path = directory/"originais"/f"{previous['sha256']}.csv"
+        if path.is_file():
+            comparison = revisions(read(path.read_bytes()), actual)
     return dict(versao=bundle["sha256"], importado_em=bundle["importado_em"],
-                manifestos=len(manifests), pontuacao=report)
+                manifestos=len(manifests), revisao_desde_coleta_anterior=comparison,
+                pontuacao=report)
+
+
+def markdown_summary(report):
+    scorecard = report["pontuacao"]
+    lines = ["## Energy Forecast · acompanhamento do ONS", "",
+             f"Última observação comum: **{scorecard['observado_ate']}**.",
+             f"Manifestos consultados: **{report['manifestos']}**.", ""]
+    revision = report["revisao_desde_coleta_anterior"]
+    if revision is not None:
+        lines += [f"Revisões acima da tolerância: **{revision['revisados']}** de "
+                  f"**{revision['pares_comuns']}** observações em comum.", ""]
+    rows = scorecard["resultados"]
+    if not rows:
+        lines.append("Ainda não há observações posteriores à emissão para pontuar.")
+    else:
+        paired = sum(row["n_pareado"] for row in rows)
+        lines += [f"Casos avaliados: **{sum(row['n'] for row in rows)}**. "
+                  f"Comparações pareadas com referência semanal: **{paired}**.",
+                  "", "Veja avaliacao.json para MAE, viés e cobertura por série e horizonte."]
+    return "\n".join(lines) + "\n"
 
 
 def stage_artifact(directory, destination, report):
@@ -41,6 +69,7 @@ def stage_artifact(directory, destination, report):
         copy(Path("originais") / f"{receipt['normalizado']}.csv")
         for source in receipt["fontes"]:
             copy(Path("fontes-ons") / f"{source['sha256']}.csv")
+    (destination/"resumo.md").write_text(markdown_summary(report), encoding="utf-8")
     (destination/"avaliacao.json").write_text(
         json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
 

@@ -162,3 +162,9 @@ OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python avaliar_clima.py serie-ons-2026.
 ```
 
 Sobre as mesmas origens para ambas as variantes, selecionamos em 2025 e medimos dezembro de 2026. O clima reduziu o MAE no Norte em 16,15% e no Sudeste/Centro-Oeste em 12,45%. No Nordeste o erro aumentou 4,25%, e no Sul aumentou 25,32%. Em 2025, o candidato com clima foi selecionado para Sul e Sudeste/Centro-Oeste. Cada subsistema teve apenas 19 origens de teste em dezembro, já usado em um experimento de calendário. Mantivemos a Ridge do serviço. Os arquivos meteorológicos da execução, identificados por hash no [relatório](resultados-clima.json), não são redistribuídos.
+
+### Monitoramento com referência congelada
+
+Cada ponto novo registra a referência semanal a partir da carga conhecida na emissão. O relatório prospectivo compara Ridge e referência apenas nas mesmas observações com as duas previsões disponíveis. Separadamente, informa o MAE de todas as previsões elegíveis, mesmo para manifestos antigos que não registravam a referência. Os resultados distinguem o horizonte do modelo e a antecedência efetiva em dias, medida desde a emissão local, para evitar misturar previsões envelhecidas com previsões emitidas no prazo.
+
+O workflow também compara a carga recém-obtida à versão anterior, informa alterações superiores a 0,000001 MW médio e publica um resumo no GitHub Actions. Os relatórios informam o tamanho da amostra e mantêm vazio quando ainda não há desfechos posteriores à emissão. A comparação pareada é descritiva, sem inferência de significância sobre origens sobrepostas.

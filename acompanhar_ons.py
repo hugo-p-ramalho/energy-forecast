@@ -86,15 +86,26 @@ def score(versions, actual, observed_until):
                     continue
                 value = actual[name, target]
                 lower, upper = row.get("inferior"), row.get("superior")
-                groups[name, delay, horizon].append((row["valor"]-value,
-                    None if lower is None or upper is None else lower <= value <= upper))
+                reference = row.get("referencia_semanal")
+                groups[name, delay, horizon, (target-issued).days].append((
+                    row["valor"]-value,
+                    None if lower is None or upper is None else lower <= value <= upper,
+                    None if reference is None else abs(reference-value),
+                ))
     results = []
-    for (name, delay, horizon), cases in sorted(groups.items()):
-        checks = [inside for _, inside in cases if inside is not None]
-        results.append(dict(serie=name, atraso_dias=delay, horizonte=horizon, n=len(cases),
-                            mae=mean(abs(error) for error, _ in cases),
-                            vies=mean(error for error, _ in cases), n_faixas=len(checks),
-                            cobertura=mean(checks) if checks else None))
+    for (name, delay, horizon, lead), cases in sorted(groups.items()):
+        checks = [inside for _, inside, _ in cases if inside is not None]
+        pairs = [(abs(error), ref) for error, _, ref in cases if ref is not None]
+        mae_paired = mean(error for error, _ in pairs) if pairs else None
+        mae_baseline = mean(ref for _, ref in pairs) if pairs else None
+        results.append(dict(serie=name, atraso_dias=delay, horizonte=horizon,
+                            antecedencia_dias=lead, n=len(cases),
+                            mae=mean(abs(error) for error, _, _ in cases),
+                            vies=mean(error for error, _, _ in cases), n_faixas=len(checks),
+                            cobertura=mean(checks) if checks else None,
+                            n_pareado=len(pairs), mae_ridge_pareado=mae_paired,
+                            mae_referencia_semanal=mae_baseline,
+                            reducao_mae=(1-mae_paired/mae_baseline) if mae_baseline else None))
     return dict(observado_ate=observed_until.isoformat(), resultados=results,
                 excluidos=dict(skipped))
 

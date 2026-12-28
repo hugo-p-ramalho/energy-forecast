@@ -3,6 +3,7 @@ from collections import defaultdict
 from datetime import datetime, timedelta, timezone
 from hashlib import sha256
 
+from forecast import predict
 from intervalos import residual_bands
 from modelos import DAY, features, fit_ridge, sample
 from series import read
@@ -41,7 +42,10 @@ def forecasts(raw, delay=0, *, calibration_days=90):
                 bounds = None
         prediction = []
         for i, (day, value) in enumerate(zip(days, estimates)):
-            row = {"data": day.isoformat(), "valor": float(value)}
+            seasonal_horizon = (i + delay) % 7 + 1
+            weekly = predict(values, known, seasonal_horizon, "semana_anterior")
+            row = {"data": day.isoformat(), "valor": float(value),
+                   "referencia_semanal": weekly}
             if bounds is not None:
                 row.update(inferior=float(value+bounds[i, 0]),
                            superior=float(value+bounds[i, 1]))

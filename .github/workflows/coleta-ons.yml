@@ -35,6 +35,7 @@ jobs:
         run: |
           mkdir -p local/prospectivo
           python rotina_ons.py --diretorio local/prospectivo --artefato local/artefato
+          cat local/artefato/resumo.md >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v6
         with:
           name: ons-prospectivo

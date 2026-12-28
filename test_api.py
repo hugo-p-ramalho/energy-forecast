@@ -23,6 +23,7 @@ class ApiTest(unittest.TestCase):
                 self.assertEqual(body["serie"], "estoque")
                 self.assertEqual(body["ultimo_observado"], str(first+timedelta(days=119)))
                 self.assertEqual(len(body["previsao"]), 7)
+                self.assertTrue(all("referencia_semanal" in item for item in body["previsao"]))
                 self.assertEqual(body["previsao"][0]["data"], str(first+timedelta(days=121)))
                 self.assertEqual(body, client.get(endpoint, headers=headers).json())
                 self.assertEqual(client.get("/v1/previsoes/unknown", headers=headers).status_code, 404)
