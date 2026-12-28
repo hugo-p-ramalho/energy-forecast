@@ -1,0 +1,1582 @@
+{
+  "0": {
+    "total": 112,
+    "cobertos": 85,
+    "casos": [
+      {
+        "serie": "N",
+        "origem": "2026-01-01",
+        "data": "2026-01-01",
+        "coberto": true,
+        "largura": 907.3480968849026
+      },
+      {
+        "serie": "N",
+        "origem": "2026-01-01",
+        "data": "2026-01-02",
+        "coberto": true,
+        "largura": 896.3266323942926
+      },
+      {
+        "serie": "N",
+        "origem": "2026-01-01",
+        "data": "2026-01-03",
+        "coberto": true,
+        "largura": 1002.0433007015599
+      },
+      {
+        "serie": "N",
+        "origem": "2026-01-01",
+        "data": "2026-01-04",
+        "coberto": true,
+        "largura": 1097.8503995627707
+      },
+      {
+        "serie": "N",
+        "origem": "2026-01-01",
+        "data": "2026-01-05",
+        "coberto": true,
+        "largura": 1084.661234834639
+      },
+      {
+        "serie": "N",
+        "origem": "2026-01-01",
+        "data": "2026-01-06",
+        "coberto": true,
+        "largura": 1068.2984808168867
+      },
+      {
+        "serie": "N",
+        "origem": "2026-01-01",
+        "data": "2026-01-07",
+        "coberto": true,
+        "largura": 1065.5239861377368
+      },
+      {
+        "serie": "NE",
+        "origem": "2026-01-01",
+        "data": "2026-01-01",
+        "coberto": false,
+        "largura": 1202.4542471202367
+      },
+      {
+        "serie": "NE",
+        "origem": "2026-01-01",
+        "data": "2026-01-02",
+        "coberto": true,
+        "largura": 1388.4296749150144
+      },
+      {
+        "serie": "NE",
+        "origem": "2026-01-01",
+        "data": "2026-01-03",
+        "coberto": true,
+        "largura": 1489.2794928958083
+      },
+      {
+        "serie": "NE",
+        "origem": "2026-01-01",
+        "data": "2026-01-04",
+        "coberto": true,
+        "largura": 1477.0728367502415
+      },
+      {
+        "serie": "NE",
+        "origem": "2026-01-01",
+        "data": "2026-01-05",
+        "coberto": true,
+        "largura": 1519.4964174784855
+      },
+      {
+        "serie": "NE",
+        "origem": "2026-01-01",
+        "data": "2026-01-06",
+        "coberto": true,
+        "largura": 1489.605199920683
+      },
+      {
+        "serie": "NE",
+        "origem": "2026-01-01",
+        "data": "2026-01-07",
+        "coberto": true,
+        "largura": 1520.728014628985
+      },
+      {
+        "serie": "S",
+        "origem": "2026-01-01",
+        "data": "2026-01-01",
+        "coberto": false,
+        "largura": 2344.500792757486
+      },
+      {
+        "serie": "S",
+        "origem": "2026-01-01",
+        "data": "2026-01-02",
+        "coberto": false,
+        "largura": 2483.4709128320137
+      },
+      {
+        "serie": "S",
+        "origem": "2026-01-01",
+        "data": "2026-01-03",
+        "coberto": true,
+        "largura": 2717.5784373532933
+      },
+      {
+        "serie": "S",
+        "origem": "2026-01-01",
+        "data": "2026-01-04",
+        "coberto": false,
+        "largura": 2899.507382298012
+      },
+      {
+        "serie": "S",
+        "origem": "2026-01-01",
+        "data": "2026-01-05",
+        "coberto": false,
+        "largura": 2944.9920658070514
+      },
+      {
+        "serie": "S",
+        "origem": "2026-01-01",
+        "data": "2026-01-06",
+        "coberto": true,
+        "largura": 3509.723041700685
+      },
+      {
+        "serie": "S",
+        "origem": "2026-01-01",
+        "data": "2026-01-07",
+        "coberto": false,
+        "largura": 3758.6845434390143
+      },
+      {
+        "serie": "SE",
+        "origem": "2026-01-01",
+        "data": "2026-01-01",
+        "coberto": false,
+        "largura": 6188.26649713151
+      },
+      {
+        "serie": "SE",
+        "origem": "2026-01-01",
+        "data": "2026-01-02",
+        "coberto": true,
+        "largura": 7368.483137977266
+      },
+      {
+        "serie": "SE",
+        "origem": "2026-01-01",
+        "data": "2026-01-03",
+        "coberto": true,
+        "largura": 7540.286332525415
+      },
+      {
+        "serie": "SE",
+        "origem": "2026-01-01",
+        "data": "2026-01-04",
+        "coberto": true,
+        "largura": 7112.888760195085
+      },
+      {
+        "serie": "SE",
+        "origem": "2026-01-01",
+        "data": "2026-01-05",
+        "coberto": true,
+        "largura": 7850.9818071253685
+      },
+      {
+        "serie": "SE",
+        "origem": "2026-01-01",
+        "data": "2026-01-06",
+        "coberto": true,
+        "largura": 8747.89265503022
+      },
+      {
+        "serie": "SE",
+        "origem": "2026-01-01",
+        "data": "2026-01-07",
+        "coberto": true,
+        "largura": 8602.879616744045
+      },
+      {
+        "serie": "N",
+        "origem": "2026-04-01",
+        "data": "2026-04-01",
+        "coberto": false,
+        "largura": 586.0483896101105
+      },
+      {
+        "serie": "N",
+        "origem": "2026-04-01",
+        "data": "2026-04-02",
+        "coberto": false,
+        "largura": 598.685958090281
+      },
+      {
+        "serie": "N",
+        "origem": "2026-04-01",
+        "data": "2026-04-03",
+        "coberto": false,
+        "largura": 572.315798384614
+      },
+      {
+        "serie": "N",
+        "origem": "2026-04-01",
+        "data": "2026-04-04",
+        "coberto": false,
+        "largura": 591.0945182807736
+      },
+      {
+        "serie": "N",
+        "origem": "2026-04-01",
+        "data": "2026-04-05",
+        "coberto": false,
+        "largura": 562.595977783034
+      },
+      {
+        "serie": "N",
+        "origem": "2026-04-01",
+        "data": "2026-04-06",
+        "coberto": true,
+        "largura": 594.6726923442893
+      },
+      {
+        "serie": "N",
+        "origem": "2026-04-01",
+        "data": "2026-04-07",
+        "coberto": false,
+        "largura": 624.2979033799784
+      },
+      {
+        "serie": "NE",
+        "origem": "2026-04-01",
+        "data": "2026-04-01",
+        "coberto": true,
+        "largura": 1768.0107551588571
+      },
+      {
+        "serie": "NE",
+        "origem": "2026-04-01",
+        "data": "2026-04-02",
+        "coberto": true,
+        "largura": 1745.9465351959352
+      },
+      {
+        "serie": "NE",
+        "origem": "2026-04-01",
+        "data": "2026-04-03",
+        "coberto": false,
+        "largura": 1896.7447658260207
+      },
+      {
+        "serie": "NE",
+        "origem": "2026-04-01",
+        "data": "2026-04-04",
+        "coberto": false,
+        "largura": 1871.9030045688141
+      },
+      {
+        "serie": "NE",
+        "origem": "2026-04-01",
+        "data": "2026-04-05",
+        "coberto": true,
+        "largura": 1973.6350859373815
+      },
+      {
+        "serie": "NE",
+        "origem": "2026-04-01",
+        "data": "2026-04-06",
+        "coberto": true,
+        "largura": 2119.7512195057407
+      },
+      {
+        "serie": "NE",
+        "origem": "2026-04-01",
+        "data": "2026-04-07",
+        "coberto": true,
+        "largura": 2054.9735694832452
+      },
+      {
+        "serie": "S",
+        "origem": "2026-04-01",
+        "data": "2026-04-01",
+        "coberto": true,
+        "largura": 3664.350530222375
+      },
+      {
+        "serie": "S",
+        "origem": "2026-04-01",
+        "data": "2026-04-02",
+        "coberto": true,
+        "largura": 3944.313278225918
+      },
+      {
+        "serie": "S",
+        "origem": "2026-04-01",
+        "data": "2026-04-03",
+        "coberto": false,
+        "largura": 3883.993702148866
+      },
+      {
+        "serie": "S",
+        "origem": "2026-04-01",
+        "data": "2026-04-04",
+        "coberto": true,
+        "largura": 4218.652286695615
+      },
+      {
+        "serie": "S",
+        "origem": "2026-04-01",
+        "data": "2026-04-05",
+        "coberto": false,
+        "largura": 4156.511321695039
+      },
+      {
+        "serie": "S",
+        "origem": "2026-04-01",
+        "data": "2026-04-06",
+        "coberto": false,
+        "largura": 3774.3537705639174
+      },
+      {
+        "serie": "S",
+        "origem": "2026-04-01",
+        "data": "2026-04-07",
+        "coberto": true,
+        "largura": 3369.342688917337
+      },
+      {
+        "serie": "SE",
+        "origem": "2026-04-01",
+        "data": "2026-04-01",
+        "coberto": true,
+        "largura": 5368.808441207679
+      },
+      {
+        "serie": "SE",
+        "origem": "2026-04-01",
+        "data": "2026-04-02",
+        "coberto": true,
+        "largura": 6662.0827015001705
+      },
+      {
+        "serie": "SE",
+        "origem": "2026-04-01",
+        "data": "2026-04-03",
+        "coberto": false,
+        "largura": 7009.100981808406
+      },
+      {
+        "serie": "SE",
+        "origem": "2026-04-01",
+        "data": "2026-04-04",
+        "coberto": true,
+        "largura": 7456.883099246144
+      },
+      {
+        "serie": "SE",
+        "origem": "2026-04-01",
+        "data": "2026-04-05",
+        "coberto": true,
+        "largura": 7669.3821761278305
+      },
+      {
+        "serie": "SE",
+        "origem": "2026-04-01",
+        "data": "2026-04-06",
+        "coberto": true,
+        "largura": 7581.176968215812
+      },
+      {
+        "serie": "SE",
+        "origem": "2026-04-01",
+        "data": "2026-04-07",
+        "coberto": true,
+        "largura": 7069.552685503644
+      },
+      {
+        "serie": "N",
+        "origem": "2026-07-01",
+        "data": "2026-07-01",
+        "coberto": true,
+        "largura": 786.1103983373014
+      },
+      {
+        "serie": "N",
+        "origem": "2026-07-01",
+        "data": "2026-07-02",
+        "coberto": true,
+        "largura": 806.7925445677029
+      },
+      {
+        "serie": "N",
+        "origem": "2026-07-01",
+        "data": "2026-07-03",
+        "coberto": true,
+        "largura": 907.347313909193
+      },
+      {
+        "serie": "N",
+        "origem": "2026-07-01",
+        "data": "2026-07-04",
+        "coberto": true,
+        "largura": 955.4337323959162
+      },
+      {
+        "serie": "N",
+        "origem": "2026-07-01",
+        "data": "2026-07-05",
+        "coberto": true,
+        "largura": 1022.4516589711948
+      },
+      {
+        "serie": "N",
+        "origem": "2026-07-01",
+        "data": "2026-07-06",
+        "coberto": true,
+        "largura": 970.2558551811453
+      },
+      {
+        "serie": "N",
+        "origem": "2026-07-01",
+        "data": "2026-07-07",
+        "coberto": true,
+        "largura": 954.4875275772683
+      },
+      {
+        "serie": "NE",
+        "origem": "2026-07-01",
+        "data": "2026-07-01",
+        "coberto": true,
+        "largura": 1235.3115505773858
+      },
+      {
+        "serie": "NE",
+        "origem": "2026-07-01",
+        "data": "2026-07-02",
+        "coberto": true,
+        "largura": 1357.5645841873702
+      },
+      {
+        "serie": "NE",
+        "origem": "2026-07-01",
+        "data": "2026-07-03",
+        "coberto": true,
+        "largura": 1295.7087769527188
+      },
+      {
+        "serie": "NE",
+        "origem": "2026-07-01",
+        "data": "2026-07-04",
+        "coberto": true,
+        "largura": 1303.6620371090285
+      },
+      {
+        "serie": "NE",
+        "origem": "2026-07-01",
+        "data": "2026-07-05",
+        "coberto": true,
+        "largura": 1146.616366453056
+      },
+      {
+        "serie": "NE",
+        "origem": "2026-07-01",
+        "data": "2026-07-06",
+        "coberto": true,
+        "largura": 1252.0497680443877
+      },
+      {
+        "serie": "NE",
+        "origem": "2026-07-01",
+        "data": "2026-07-07",
+        "coberto": true,
+        "largura": 1258.892744341243
+      },
+      {
+        "serie": "S",
+        "origem": "2026-07-01",
+        "data": "2026-07-01",
+        "coberto": true,
+        "largura": 2585.8331881560844
+      },
+      {
+        "serie": "S",
+        "origem": "2026-07-01",
+        "data": "2026-07-02",
+        "coberto": true,
+        "largura": 2456.650834606973
+      },
+      {
+        "serie": "S",
+        "origem": "2026-07-01",
+        "data": "2026-07-03",
+        "coberto": true,
+        "largura": 2721.091321533482
+      },
+      {
+        "serie": "S",
+        "origem": "2026-07-01",
+        "data": "2026-07-04",
+        "coberto": true,
+        "largura": 2880.8961215273903
+      },
+      {
+        "serie": "S",
+        "origem": "2026-07-01",
+        "data": "2026-07-05",
+        "coberto": true,
+        "largura": 2962.478847459426
+      },
+      {
+        "serie": "S",
+        "origem": "2026-07-01",
+        "data": "2026-07-06",
+        "coberto": true,
+        "largura": 2857.5292020825364
+      },
+      {
+        "serie": "S",
+        "origem": "2026-07-01",
+        "data": "2026-07-07",
+        "coberto": true,
+        "largura": 2539.9539637643575
+      },
+      {
+        "serie": "SE",
+        "origem": "2026-07-01",
+        "data": "2026-07-01",
+        "coberto": true,
+        "largura": 5769.358160570853
+      },
+      {
+        "serie": "SE",
+        "origem": "2026-07-01",
+        "data": "2026-07-02",
+        "coberto": true,
+        "largura": 6240.519489098828
+      },
+      {
+        "serie": "SE",
+        "origem": "2026-07-01",
+        "data": "2026-07-03",
+        "coberto": true,
+        "largura": 6331.298874157437
+      },
+      {
+        "serie": "SE",
+        "origem": "2026-07-01",
+        "data": "2026-07-04",
+        "coberto": true,
+        "largura": 6942.796719054844
+      },
+      {
+        "serie": "SE",
+        "origem": "2026-07-01",
+        "data": "2026-07-05",
+        "coberto": true,
+        "largura": 6641.938011354738
+      },
+      {
+        "serie": "SE",
+        "origem": "2026-07-01",
+        "data": "2026-07-06",
+        "coberto": true,
+        "largura": 6710.09687102546
+      },
+      {
+        "serie": "SE",
+        "origem": "2026-07-01",
+        "data": "2026-07-07",
+        "coberto": true,
+        "largura": 6519.802750714312
+      },
+      {
+        "serie": "N",
+        "origem": "2026-10-01",
+        "data": "2026-10-01",
+        "coberto": true,
+        "largura": 570.9941735039538
+      },
+      {
+        "serie": "N",
+        "origem": "2026-10-01",
+        "data": "2026-10-02",
+        "coberto": true,
+        "largura": 666.4595186033421
+      },
+      {
+        "serie": "N",
+        "origem": "2026-10-01",
+        "data": "2026-10-03",
+        "coberto": false,
+        "largura": 700.4886049355227
+      },
+      {
+        "serie": "N",
+        "origem": "2026-10-01",
+        "data": "2026-10-04",
+        "coberto": false,
+        "largura": 689.8288928168604
+      },
+      {
+        "serie": "N",
+        "origem": "2026-10-01",
+        "data": "2026-10-05",
+        "coberto": true,
+        "largura": 694.467417521384
+      },
+      {
+        "serie": "N",
+        "origem": "2026-10-01",
+        "data": "2026-10-06",
+        "coberto": true,
+        "largura": 646.2475143575193
+      },
+      {
+        "serie": "N",
+        "origem": "2026-10-01",
+        "data": "2026-10-07",
+        "coberto": true,
+        "largura": 693.5200166496452
+      },
+      {
+        "serie": "NE",
+        "origem": "2026-10-01",
+        "data": "2026-10-01",
+        "coberto": true,
+        "largura": 952.6948483742362
+      },
+      {
+        "serie": "NE",
+        "origem": "2026-10-01",
+        "data": "2026-10-02",
+        "coberto": true,
+        "largura": 1221.213682185713
+      },
+      {
+        "serie": "NE",
+        "origem": "2026-10-01",
+        "data": "2026-10-03",
+        "coberto": true,
+        "largura": 1333.7062531561733
+      },
+      {
+        "serie": "NE",
+        "origem": "2026-10-01",
+        "data": "2026-10-04",
+        "coberto": false,
+        "largura": 1259.1114451861195
+      },
+      {
+        "serie": "NE",
+        "origem": "2026-10-01",
+        "data": "2026-10-05",
+        "coberto": true,
+        "largura": 1230.821798621715
+      },
+      {
+        "serie": "NE",
+        "origem": "2026-10-01",
+        "data": "2026-10-06",
+        "coberto": true,
+        "largura": 1261.7813103075896
+      },
+      {
+        "serie": "NE",
+        "origem": "2026-10-01",
+        "data": "2026-10-07",
+        "coberto": false,
+        "largura": 1166.0774880092522
+      },
+      {
+        "serie": "S",
+        "origem": "2026-10-01",
+        "data": "2026-10-01",
+        "coberto": true,
+        "largura": 1824.7661198992173
+      },
+      {
+        "serie": "S",
+        "origem": "2026-10-01",
+        "data": "2026-10-02",
+        "coberto": true,
+        "largura": 1884.218326055212
+      },
+      {
+        "serie": "S",
+        "origem": "2026-10-01",
+        "data": "2026-10-03",
+        "coberto": true,
+        "largura": 1949.912540624764
+      },
+      {
+        "serie": "S",
+        "origem": "2026-10-01",
+        "data": "2026-10-04",
+        "coberto": true,
+        "largura": 2058.672709738974
+      },
+      {
+        "serie": "S",
+        "origem": "2026-10-01",
+        "data": "2026-10-05",
+        "coberto": false,
+        "largura": 2213.7189467131357
+      },
+      {
+        "serie": "S",
+        "origem": "2026-10-01",
+        "data": "2026-10-06",
+        "coberto": true,
+        "largura": 2101.722377852897
+      },
+      {
+        "serie": "S",
+        "origem": "2026-10-01",
+        "data": "2026-10-07",
+        "coberto": true,
+        "largura": 2377.777034549552
+      },
+      {
+        "serie": "SE",
+        "origem": "2026-10-01",
+        "data": "2026-10-01",
+        "coberto": true,
+        "largura": 4455.676572243297
+      },
+      {
+        "serie": "SE",
+        "origem": "2026-10-01",
+        "data": "2026-10-02",
+        "coberto": true,
+        "largura": 5025.402550326093
+      },
+      {
+        "serie": "SE",
+        "origem": "2026-10-01",
+        "data": "2026-10-03",
+        "coberto": false,
+        "largura": 4790.360362813393
+      },
+      {
+        "serie": "SE",
+        "origem": "2026-10-01",
+        "data": "2026-10-04",
+        "coberto": false,
+        "largura": 4927.626531545735
+      },
+      {
+        "serie": "SE",
+        "origem": "2026-10-01",
+        "data": "2026-10-05",
+        "coberto": true,
+        "largura": 5344.088923150652
+      },
+      {
+        "serie": "SE",
+        "origem": "2026-10-01",
+        "data": "2026-10-06",
+        "coberto": false,
+        "largura": 6121.543762761852
+      },
+      {
+        "serie": "SE",
+        "origem": "2026-10-01",
+        "data": "2026-10-07",
+        "coberto": true,
+        "largura": 6178.8989830399005
+      }
+    ]
+  },
+  "1": {
+    "total": 112,
+    "cobertos": 90,
+    "casos": [
+      {
+        "serie": "N",
+        "origem": "2026-01-01",
+        "data": "2026-01-01",
+        "coberto": true,
+        "largura": 896.4969289299006
+      },
+      {
+        "serie": "N",
+        "origem": "2026-01-01",
+        "data": "2026-01-02",
+        "coberto": true,
+        "largura": 999.7351727264668
+      },
+      {
+        "serie": "N",
+        "origem": "2026-01-01",
+        "data": "2026-01-03",
+        "coberto": true,
+        "largura": 1084.4044348869802
+      },
+      {
+        "serie": "N",
+        "origem": "2026-01-01",
+        "data": "2026-01-04",
+        "coberto": true,
+        "largura": 1084.180976560163
+      },
+      {
+        "serie": "N",
+        "origem": "2026-01-01",
+        "data": "2026-01-05",
+        "coberto": true,
+        "largura": 1075.0997303477043
+      },
+      {
+        "serie": "N",
+        "origem": "2026-01-01",
+        "data": "2026-01-06",
+        "coberto": true,
+        "largura": 1066.5594502109088
+      },
+      {
+        "serie": "N",
+        "origem": "2026-01-01",
+        "data": "2026-01-07",
+        "coberto": true,
+        "largura": 1135.5326814699802
+      },
+      {
+        "serie": "NE",
+        "origem": "2026-01-01",
+        "data": "2026-01-01",
+        "coberto": false,
+        "largura": 1352.2945254695896
+      },
+      {
+        "serie": "NE",
+        "origem": "2026-01-01",
+        "data": "2026-01-02",
+        "coberto": true,
+        "largura": 1395.8043392398795
+      },
+      {
+        "serie": "NE",
+        "origem": "2026-01-01",
+        "data": "2026-01-03",
+        "coberto": true,
+        "largura": 1483.3029014049825
+      },
+      {
+        "serie": "NE",
+        "origem": "2026-01-01",
+        "data": "2026-01-04",
+        "coberto": true,
+        "largura": 1496.3677536183477
+      },
+      {
+        "serie": "NE",
+        "origem": "2026-01-01",
+        "data": "2026-01-05",
+        "coberto": true,
+        "largura": 1467.9621512753129
+      },
+      {
+        "serie": "NE",
+        "origem": "2026-01-01",
+        "data": "2026-01-06",
+        "coberto": true,
+        "largura": 1524.7188238470553
+      },
+      {
+        "serie": "NE",
+        "origem": "2026-01-01",
+        "data": "2026-01-07",
+        "coberto": true,
+        "largura": 1583.8907829801374
+      },
+      {
+        "serie": "S",
+        "origem": "2026-01-01",
+        "data": "2026-01-01",
+        "coberto": false,
+        "largura": 2461.193209225319
+      },
+      {
+        "serie": "S",
+        "origem": "2026-01-01",
+        "data": "2026-01-02",
+        "coberto": false,
+        "largura": 2651.408211435717
+      },
+      {
+        "serie": "S",
+        "origem": "2026-01-01",
+        "data": "2026-01-03",
+        "coberto": true,
+        "largura": 2924.616935518974
+      },
+      {
+        "serie": "S",
+        "origem": "2026-01-01",
+        "data": "2026-01-04",
+        "coberto": false,
+        "largura": 2878.6291732766113
+      },
+      {
+        "serie": "S",
+        "origem": "2026-01-01",
+        "data": "2026-01-05",
+        "coberto": false,
+        "largura": 3182.17436318044
+      },
+      {
+        "serie": "S",
+        "origem": "2026-01-01",
+        "data": "2026-01-06",
+        "coberto": true,
+        "largura": 3312.2379606048635
+      },
+      {
+        "serie": "S",
+        "origem": "2026-01-01",
+        "data": "2026-01-07",
+        "coberto": true,
+        "largura": 3186.0528920088436
+      },
+      {
+        "serie": "SE",
+        "origem": "2026-01-01",
+        "data": "2026-01-01",
+        "coberto": false,
+        "largura": 6934.295126290039
+      },
+      {
+        "serie": "SE",
+        "origem": "2026-01-01",
+        "data": "2026-01-02",
+        "coberto": true,
+        "largura": 7168.876702733913
+      },
+      {
+        "serie": "SE",
+        "origem": "2026-01-01",
+        "data": "2026-01-03",
+        "coberto": true,
+        "largura": 6959.6010872431
+      },
+      {
+        "serie": "SE",
+        "origem": "2026-01-01",
+        "data": "2026-01-04",
+        "coberto": true,
+        "largura": 7597.274854328214
+      },
+      {
+        "serie": "SE",
+        "origem": "2026-01-01",
+        "data": "2026-01-05",
+        "coberto": true,
+        "largura": 8439.40288856739
+      },
+      {
+        "serie": "SE",
+        "origem": "2026-01-01",
+        "data": "2026-01-06",
+        "coberto": true,
+        "largura": 8656.462452348322
+      },
+      {
+        "serie": "SE",
+        "origem": "2026-01-01",
+        "data": "2026-01-07",
+        "coberto": true,
+        "largura": 7019.4796228294945
+      },
+      {
+        "serie": "N",
+        "origem": "2026-04-01",
+        "data": "2026-04-01",
+        "coberto": false,
+        "largura": 633.9692974635673
+      },
+      {
+        "serie": "N",
+        "origem": "2026-04-01",
+        "data": "2026-04-02",
+        "coberto": false,
+        "largura": 601.908473169653
+      },
+      {
+        "serie": "N",
+        "origem": "2026-04-01",
+        "data": "2026-04-03",
+        "coberto": false,
+        "largura": 569.8063760331243
+      },
+      {
+        "serie": "N",
+        "origem": "2026-04-01",
+        "data": "2026-04-04",
+        "coberto": false,
+        "largura": 555.3259806052984
+      },
+      {
+        "serie": "N",
+        "origem": "2026-04-01",
+        "data": "2026-04-05",
+        "coberto": false,
+        "largura": 584.6954055414499
+      },
+      {
+        "serie": "N",
+        "origem": "2026-04-01",
+        "data": "2026-04-06",
+        "coberto": false,
+        "largura": 616.6800337368823
+      },
+      {
+        "serie": "N",
+        "origem": "2026-04-01",
+        "data": "2026-04-07",
+        "coberto": false,
+        "largura": 632.7880950062881
+      },
+      {
+        "serie": "NE",
+        "origem": "2026-04-01",
+        "data": "2026-04-01",
+        "coberto": true,
+        "largura": 1946.4860085636246
+      },
+      {
+        "serie": "NE",
+        "origem": "2026-04-01",
+        "data": "2026-04-02",
+        "coberto": true,
+        "largura": 2077.906846921467
+      },
+      {
+        "serie": "NE",
+        "origem": "2026-04-01",
+        "data": "2026-04-03",
+        "coberto": false,
+        "largura": 1871.627377720335
+      },
+      {
+        "serie": "NE",
+        "origem": "2026-04-01",
+        "data": "2026-04-04",
+        "coberto": false,
+        "largura": 1960.1199164298705
+      },
+      {
+        "serie": "NE",
+        "origem": "2026-04-01",
+        "data": "2026-04-05",
+        "coberto": true,
+        "largura": 2107.293892720558
+      },
+      {
+        "serie": "NE",
+        "origem": "2026-04-01",
+        "data": "2026-04-06",
+        "coberto": true,
+        "largura": 2051.0291927267153
+      },
+      {
+        "serie": "NE",
+        "origem": "2026-04-01",
+        "data": "2026-04-07",
+        "coberto": true,
+        "largura": 1924.4087822804559
+      },
+      {
+        "serie": "S",
+        "origem": "2026-04-01",
+        "data": "2026-04-01",
+        "coberto": true,
+        "largura": 4123.060941506548
+      },
+      {
+        "serie": "S",
+        "origem": "2026-04-01",
+        "data": "2026-04-02",
+        "coberto": true,
+        "largura": 4000.008438489189
+      },
+      {
+        "serie": "S",
+        "origem": "2026-04-01",
+        "data": "2026-04-03",
+        "coberto": false,
+        "largura": 4080.7544624822112
+      },
+      {
+        "serie": "S",
+        "origem": "2026-04-01",
+        "data": "2026-04-04",
+        "coberto": false,
+        "largura": 4287.181462695915
+      },
+      {
+        "serie": "S",
+        "origem": "2026-04-01",
+        "data": "2026-04-05",
+        "coberto": false,
+        "largura": 3837.5387881464776
+      },
+      {
+        "serie": "S",
+        "origem": "2026-04-01",
+        "data": "2026-04-06",
+        "coberto": false,
+        "largura": 3400.4489174237588
+      },
+      {
+        "serie": "S",
+        "origem": "2026-04-01",
+        "data": "2026-04-07",
+        "coberto": true,
+        "largura": 3656.8820502505114
+      },
+      {
+        "serie": "SE",
+        "origem": "2026-04-01",
+        "data": "2026-04-01",
+        "coberto": true,
+        "largura": 6680.493941317618
+      },
+      {
+        "serie": "SE",
+        "origem": "2026-04-01",
+        "data": "2026-04-02",
+        "coberto": true,
+        "largura": 7313.0912154139005
+      },
+      {
+        "serie": "SE",
+        "origem": "2026-04-01",
+        "data": "2026-04-03",
+        "coberto": false,
+        "largura": 7383.764954325779
+      },
+      {
+        "serie": "SE",
+        "origem": "2026-04-01",
+        "data": "2026-04-04",
+        "coberto": true,
+        "largura": 7677.142692446898
+      },
+      {
+        "serie": "SE",
+        "origem": "2026-04-01",
+        "data": "2026-04-05",
+        "coberto": true,
+        "largura": 7659.743352686135
+      },
+      {
+        "serie": "SE",
+        "origem": "2026-04-01",
+        "data": "2026-04-06",
+        "coberto": true,
+        "largura": 7762.856586675989
+      },
+      {
+        "serie": "SE",
+        "origem": "2026-04-01",
+        "data": "2026-04-07",
+        "coberto": true,
+        "largura": 7509.338011453605
+      },
+      {
+        "serie": "N",
+        "origem": "2026-07-01",
+        "data": "2026-07-01",
+        "coberto": true,
+        "largura": 822.7074115270225
+      },
+      {
+        "serie": "N",
+        "origem": "2026-07-01",
+        "data": "2026-07-02",
+        "coberto": true,
+        "largura": 935.7466503077148
+      },
+      {
+        "serie": "N",
+        "origem": "2026-07-01",
+        "data": "2026-07-03",
+        "coberto": true,
+        "largura": 947.4282019213697
+      },
+      {
+        "serie": "N",
+        "origem": "2026-07-01",
+        "data": "2026-07-04",
+        "coberto": true,
+        "largura": 1010.9482309576642
+      },
+      {
+        "serie": "N",
+        "origem": "2026-07-01",
+        "data": "2026-07-05",
+        "coberto": true,
+        "largura": 966.5449045928672
+      },
+      {
+        "serie": "N",
+        "origem": "2026-07-01",
+        "data": "2026-07-06",
+        "coberto": true,
+        "largura": 943.7057906965974
+      },
+      {
+        "serie": "N",
+        "origem": "2026-07-01",
+        "data": "2026-07-07",
+        "coberto": true,
+        "largura": 875.2527892363341
+      },
+      {
+        "serie": "NE",
+        "origem": "2026-07-01",
+        "data": "2026-07-01",
+        "coberto": true,
+        "largura": 1210.9641046052511
+      },
+      {
+        "serie": "NE",
+        "origem": "2026-07-01",
+        "data": "2026-07-02",
+        "coberto": true,
+        "largura": 1355.6728245068425
+      },
+      {
+        "serie": "NE",
+        "origem": "2026-07-01",
+        "data": "2026-07-03",
+        "coberto": true,
+        "largura": 1378.8971234933797
+      },
+      {
+        "serie": "NE",
+        "origem": "2026-07-01",
+        "data": "2026-07-04",
+        "coberto": true,
+        "largura": 1199.9231336723806
+      },
+      {
+        "serie": "NE",
+        "origem": "2026-07-01",
+        "data": "2026-07-05",
+        "coberto": true,
+        "largura": 1124.8326187719886
+      },
+      {
+        "serie": "NE",
+        "origem": "2026-07-01",
+        "data": "2026-07-06",
+        "coberto": true,
+        "largura": 1155.904347418118
+      },
+      {
+        "serie": "NE",
+        "origem": "2026-07-01",
+        "data": "2026-07-07",
+        "coberto": true,
+        "largura": 1209.8507573796433
+      },
+      {
+        "serie": "S",
+        "origem": "2026-07-01",
+        "data": "2026-07-01",
+        "coberto": true,
+        "largura": 2420.458588339514
+      },
+      {
+        "serie": "S",
+        "origem": "2026-07-01",
+        "data": "2026-07-02",
+        "coberto": true,
+        "largura": 2743.6737078107417
+      },
+      {
+        "serie": "S",
+        "origem": "2026-07-01",
+        "data": "2026-07-03",
+        "coberto": true,
+        "largura": 2898.155378913527
+      },
+      {
+        "serie": "S",
+        "origem": "2026-07-01",
+        "data": "2026-07-04",
+        "coberto": true,
+        "largura": 2798.1424638237495
+      },
+      {
+        "serie": "S",
+        "origem": "2026-07-01",
+        "data": "2026-07-05",
+        "coberto": true,
+        "largura": 2760.61293902117
+      },
+      {
+        "serie": "S",
+        "origem": "2026-07-01",
+        "data": "2026-07-06",
+        "coberto": true,
+        "largura": 2524.369743286865
+      },
+      {
+        "serie": "S",
+        "origem": "2026-07-01",
+        "data": "2026-07-07",
+        "coberto": true,
+        "largura": 2982.293907201316
+      },
+      {
+        "serie": "SE",
+        "origem": "2026-07-01",
+        "data": "2026-07-01",
+        "coberto": true,
+        "largura": 6368.067279267154
+      },
+      {
+        "serie": "SE",
+        "origem": "2026-07-01",
+        "data": "2026-07-02",
+        "coberto": true,
+        "largura": 6393.285597959752
+      },
+      {
+        "serie": "SE",
+        "origem": "2026-07-01",
+        "data": "2026-07-03",
+        "coberto": true,
+        "largura": 6981.167304191549
+      },
+      {
+        "serie": "SE",
+        "origem": "2026-07-01",
+        "data": "2026-07-04",
+        "coberto": true,
+        "largura": 6390.8999520854195
+      },
+      {
+        "serie": "SE",
+        "origem": "2026-07-01",
+        "data": "2026-07-05",
+        "coberto": true,
+        "largura": 6567.995698753628
+      },
+      {
+        "serie": "SE",
+        "origem": "2026-07-01",
+        "data": "2026-07-06",
+        "coberto": true,
+        "largura": 6493.952052207096
+      },
+      {
+        "serie": "SE",
+        "origem": "2026-07-01",
+        "data": "2026-07-07",
+        "coberto": true,
+        "largura": 5952.6501819230325
+      },
+      {
+        "serie": "N",
+        "origem": "2026-10-01",
+        "data": "2026-10-01",
+        "coberto": true,
+        "largura": 645.9427072377111
+      },
+      {
+        "serie": "N",
+        "origem": "2026-10-01",
+        "data": "2026-10-02",
+        "coberto": true,
+        "largura": 691.7831670377636
+      },
+      {
+        "serie": "N",
+        "origem": "2026-10-01",
+        "data": "2026-10-03",
+        "coberto": true,
+        "largura": 665.1466738838935
+      },
+      {
+        "serie": "N",
+        "origem": "2026-10-01",
+        "data": "2026-10-04",
+        "coberto": true,
+        "largura": 679.0934676015531
+      },
+      {
+        "serie": "N",
+        "origem": "2026-10-01",
+        "data": "2026-10-05",
+        "coberto": true,
+        "largura": 655.6252856239134
+      },
+      {
+        "serie": "N",
+        "origem": "2026-10-01",
+        "data": "2026-10-06",
+        "coberto": true,
+        "largura": 690.5184666111509
+      },
+      {
+        "serie": "N",
+        "origem": "2026-10-01",
+        "data": "2026-10-07",
+        "coberto": true,
+        "largura": 798.7509327099287
+      },
+      {
+        "serie": "NE",
+        "origem": "2026-10-01",
+        "data": "2026-10-01",
+        "coberto": true,
+        "largura": 1223.7768039089224
+      },
+      {
+        "serie": "NE",
+        "origem": "2026-10-01",
+        "data": "2026-10-02",
+        "coberto": true,
+        "largura": 1279.964237763861
+      },
+      {
+        "serie": "NE",
+        "origem": "2026-10-01",
+        "data": "2026-10-03",
+        "coberto": true,
+        "largura": 1204.4179860375825
+      },
+      {
+        "serie": "NE",
+        "origem": "2026-10-01",
+        "data": "2026-10-04",
+        "coberto": true,
+        "largura": 1234.9363448899767
+      },
+      {
+        "serie": "NE",
+        "origem": "2026-10-01",
+        "data": "2026-10-05",
+        "coberto": true,
+        "largura": 1216.042621861854
+      },
+      {
+        "serie": "NE",
+        "origem": "2026-10-01",
+        "data": "2026-10-06",
+        "coberto": true,
+        "largura": 1186.8039655473422
+      },
+      {
+        "serie": "NE",
+        "origem": "2026-10-01",
+        "data": "2026-10-07",
+        "coberto": true,
+        "largura": 1372.8996191142178
+      },
+      {
+        "serie": "S",
+        "origem": "2026-10-01",
+        "data": "2026-10-01",
+        "coberto": true,
+        "largura": 1824.4553209921596
+      },
+      {
+        "serie": "S",
+        "origem": "2026-10-01",
+        "data": "2026-10-02",
+        "coberto": true,
+        "largura": 1941.2320171579286
+      },
+      {
+        "serie": "S",
+        "origem": "2026-10-01",
+        "data": "2026-10-03",
+        "coberto": true,
+        "largura": 2006.5848262329146
+      },
+      {
+        "serie": "S",
+        "origem": "2026-10-01",
+        "data": "2026-10-04",
+        "coberto": true,
+        "largura": 1988.2340858021198
+      },
+      {
+        "serie": "S",
+        "origem": "2026-10-01",
+        "data": "2026-10-05",
+        "coberto": true,
+        "largura": 1985.2143074295382
+      },
+      {
+        "serie": "S",
+        "origem": "2026-10-01",
+        "data": "2026-10-06",
+        "coberto": true,
+        "largura": 2307.7743080245073
+      },
+      {
+        "serie": "S",
+        "origem": "2026-10-01",
+        "data": "2026-10-07",
+        "coberto": true,
+        "largura": 1928.3860981096186
+      },
+      {
+        "serie": "SE",
+        "origem": "2026-10-01",
+        "data": "2026-10-01",
+        "coberto": false,
+        "largura": 5051.520848087508
+      },
+      {
+        "serie": "SE",
+        "origem": "2026-10-01",
+        "data": "2026-10-02",
+        "coberto": true,
+        "largura": 4692.181672638726
+      },
+      {
+        "serie": "SE",
+        "origem": "2026-10-01",
+        "data": "2026-10-03",
+        "coberto": true,
+        "largura": 4943.658271623186
+      },
+      {
+        "serie": "SE",
+        "origem": "2026-10-01",
+        "data": "2026-10-04",
+        "coberto": false,
+        "largura": 5187.731368991437
+      },
+      {
+        "serie": "SE",
+        "origem": "2026-10-01",
+        "data": "2026-10-05",
+        "coberto": true,
+        "largura": 5596.789116605993
+      },
+      {
+        "serie": "SE",
+        "origem": "2026-10-01",
+        "data": "2026-10-06",
+        "coberto": true,
+        "largura": 5768.419407217036
+      },
+      {
+        "serie": "SE",
+        "origem": "2026-10-01",
+        "data": "2026-10-07",
+        "coberto": true,
+        "largura": 6174.481998805648
+      }
+    ]
+  }
+}

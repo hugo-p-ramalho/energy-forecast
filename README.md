@@ -134,3 +134,21 @@ O cliente Python restringe a chave ao pedido original. Para montar snapshots no 
 Se ativo.json estiver corrompido, selecione um manifesto já validado da pasta versoes. Copie para um arquivo temporário no mesmo diretório com permissões adequadas e renomeie-o sobre ativo.json. Para recuar para dados anteriores, reinicie o serviço após a troca. Uma instância em execução rejeita o retrocesso para proteger a versão que está atendendo.
 
 A auditoria do cálculo efetivamente usado no serviço, com a janela móvel de 90 dias, pode ser reproduzida com `python auditar_servico.py serie-ons-2026.csv`. Foram quatro origens retrospectivas (1º de janeiro, abril, julho e outubro de 2026) e quatro subsistemas. Sem atraso, a faixa cobriu **85 de 112** observações (75,9%). Com atraso de um dia, cobriu **90 de 112** (80,4%). Essas faixas são experimentais. A amostra é pequena e os 90% são nominais. Revise a cobertura em dados futuros antes de usar as faixas para decisões.
+
+## Validação prospectiva com o ONS
+
+```sh
+python acompanhar_ons.py coletar --anos 2024 2025 2026 --diretorio local/prospectivo --atraso 1
+python acompanhar_ons.py avaliar --diretorio local/prospectivo --observado serie-ons-2026.csv --observado-ate 2026-12-25
+python acompanhar_ons.py revisoes serie-antiga.csv serie-recente.csv
+```
+
+A coleta registra horários UTC e URLs, arquiva os arquivos originais por hash e publica um manifesto datado com as previsões emitidas. A avaliação lê os manifestos arquivados, exclui alvos anteriores ou no mesmo dia da emissão e usa a primeira emissão por subsistema, dia e configuração de atraso. Reporta MAE, viés e cobertura por horizonte. Nenhuma coleta recorrente está ativa. Execute o comando em intervalos regulares no seu ambiente e preserve o diretório privado `local/prospectivo`.
+
+A primeira coleta persistida registrou **4.364 observações** entre 1º de janeiro de 2024 e 26 de dezembro de 2026. Em relação ao CSV anterior, houve quatro dias-subsistema novos, com 4.360 pares comparáveis e nenhuma revisão acima de 0,000001 MW médio. Os 2.920 pares ausentes da coleta nova são de 2022 e 2023, anos fora da seleção. Não há ainda desfechos futuros observados suficientes para métricas prospectivas.
+
+## Comparação de janelas e calendário
+
+Em quatro origens retrospectivas, a janela de 180 dias cobriu 95/112 observações em cada cenário. Com 90 dias, foram 85/112 sem atraso e 90/112 com atraso de um dia. A largura média aumentou de 2.932 para 3.043 MW médios sem atraso, e de 2.972 para 3.101 com atraso. O cálculo agrupa os subsistemas e horizontes. Use `python auditar_servico.py serie-ons-2026.csv --janela 180` para reproduzir. O comando de coleta e o de ativação de snapshot aceitam `--janela-calibracao 180`. A API identifica a janela quando há faixa. O padrão continua em 90 dias e a amostra não permite prometer cobertura nominal.
+
+O experimento `python avaliar_calendario.py serie-ons-2026.csv` compara Ridge com e sem indicadores de feriados nacionais fixos e datas móveis, incluindo Carnaval, Sexta-Feira Santa e Corpus Christi. Com seleção em 2025 e teste de 1º a 25 de dezembro de 2026, sob atraso simulado de um dia, os sinais adicionais reduziram o MAE em **2,63% no Norte, 9,32% no Nordeste, 8,30% no Sul e 5,12% no Sudeste/Centro-Oeste**. Foram 19 origens sobrepostas por subsistema. O modelo do serviço permanece o original até confirmação em um período maior. O experimento não usa clima. Uma avaliação climática exige previsões meteorológicas históricas com emissão verificável para cada origem. Temperaturas observadas depois da origem não servem para validar esse cenário.

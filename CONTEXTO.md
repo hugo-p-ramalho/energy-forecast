@@ -15,3 +15,5 @@ Verificação final: executamos o conteúdo da imagem extraída em isolamento so
 Publicação concluída no GitHub. A execução 52150338426 do commit 92fbebb passou nos testes, build Docker, inicialização e consulta HTTP. A alteração posterior é apenas de documentação.
 
 Revisão independente: Ciência de Dados, Backend e DevOps. Corrigimos o corte de seleção/calibração sob atraso, a validação completa do manifesto, a retenção da chave na origem e a leitura por grupo no Docker. O CI passou a exigir 401 sem chave, consulta em lote, painel e UID 10001 com manifesto montado somente para leitura. A auditoria das faixas móveis cobriu 85/112 sem atraso e 90/112 com atraso. Doze testes locais passaram.
+
+Melhorias operacionais: coleta real do ONS com horários, hashes e arquivos fonte, manifestos de previsões emitidas e avaliação prospectiva por horizonte. Primeiro arquivo preservado em local/prospectivo. Auditoria comparou janelas de 90 e 180 dias e calendário em 19 origens de dezembro. Mantivemos o modelo e a calibração padrão. Quatorze testes locais passaram. Validação prospectiva depende de observações futuras e clima depende de arquivo de previsões emitidas.

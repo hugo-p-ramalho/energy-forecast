@@ -8,9 +8,11 @@ from modelos import DAY, features, fit_ridge, sample
 from series import read
 
 
-def forecasts(raw, delay=0):
+def forecasts(raw, delay=0, *, calibration_days=90):
     if delay not in (0, 1):
         raise ValueError("Atraso suportado: zero ou um dia")
+    if calibration_days < 36:
+        raise ValueError("A janela de calibração exige ao menos 36 dias")
     version = sha256(raw).hexdigest()
     groups = defaultdict(dict)
     for (name, day), value in read(raw).items():
@@ -28,8 +30,8 @@ def forecasts(raw, delay=0):
             raise ValueError(f"Histórico recente insuficiente para {name}") from exc
         estimates = fit_ridge(x, y).predict(future)
         bounds = None
-        calibration_start = known - 89 * DAY
-        if (known-min(values)).days >= 180:
+        calibration_start = known - (calibration_days - 1) * DAY
+        if (known-min(values)).days >= calibration_days + 90:
             try:
                 train = sample(values, min(values), calibration_start-(delay+1)*DAY, delay)
                 cx, cy, _ = sample(values, calibration_start, known, delay)
@@ -50,6 +52,7 @@ def forecasts(raw, delay=0):
             "observado": [{"data": day.isoformat(), "valor": values[day]}
                           for day in sorted(values)[-14:]],
             "gerado_em": generated, "intervalo_nominal": .90 if bounds is not None else None,
+            "janela_calibracao_dias": calibration_days if bounds is not None else None,
             "previsao": prediction,
         }
     return result

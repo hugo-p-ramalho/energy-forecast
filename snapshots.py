@@ -32,6 +32,7 @@ class SeriesSnapshot(BaseModel):
     previsao: Annotated[list[Prediction], Field(min_length=7, max_length=7)]
     gerado_em: AwareDatetime
     intervalo_nominal: Annotated[FiniteFloat, Field(gt=0, lt=1)] | None = None
+    janela_calibracao_dias: Annotated[int, Field(ge=36)] | None = None
 
     @model_validator(mode="after")
     def validate_dates_and_bounds(self):
@@ -67,13 +68,13 @@ def load_snapshot(path):
     return Snapshot.model_validate_json(path.read_bytes()).model_dump(mode="json", by_alias=True)
 
 
-def activate(csv, directory, delay, group_read=False):
+def activate(csv, directory, delay, group_read=False, *, calibration_days=90):
     directory.mkdir(parents=True, exist_ok=True)
     raw = csv.read_bytes()
     digest = sha256(raw).hexdigest()
     current = directory / "ativo.json"
     previous = load_snapshot(current) if current.exists() else None
-    series = forecasts(raw, delay)
+    series = forecasts(raw, delay, calibration_days=calibration_days)
     if previous:
         for name, row in previous["series"].items():
             if name not in series or series[name]["ultimo_observado"] < row["ultimo_observado"]:
@@ -108,6 +109,8 @@ if __name__ == "__main__":
     cli.add_argument("--diretorio", type=Path, required=True)
     cli.add_argument("--atraso", type=int, choices=(0, 1), default=0)
     cli.add_argument("--leitura-grupo", action="store_true")
+    cli.add_argument("--janela-calibracao", type=int, choices=(90, 180), default=90)
     args = cli.parse_args()
-    result = activate(args.csv, args.diretorio, args.atraso, args.leitura_grupo)
+    result = activate(args.csv, args.diretorio, args.atraso, args.leitura_grupo,
+                      calibration_days=args.janela_calibracao)
     print(result["sha256"], result["importado_em"])
