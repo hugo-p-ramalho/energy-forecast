@@ -16,6 +16,8 @@ from series import STANDARD, prepare, read
 BASE = "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/carga_energia_di/"
 BRT = timezone(timedelta(hours=-3))
 SYSTEMS = {"N", "NE", "S", "SE"}
+MIN_INTERVAL_CASES = 30
+COVERAGE_TOLERANCE = .05
 
 
 def collect(years, directory, delay, calibration_days=90):
@@ -87,26 +89,42 @@ def score(versions, actual, observed_until):
                 value = actual[name, target]
                 lower, upper = row.get("inferior"), row.get("superior")
                 reference = row.get("referencia_semanal")
-                groups[name, delay, horizon, (target-issued).days].append((
+                nominal = series.get("intervalo_nominal")
+                window = series.get("janela_calibracao_dias")
+                groups[name, delay, horizon, (target-issued).days, nominal or 0., window or 0].append((
                     row["valor"]-value,
                     None if lower is None or upper is None else lower <= value <= upper,
                     None if reference is None else abs(reference-value),
+                    None if lower is None or upper is None else upper-lower,
                 ))
     results = []
-    for (name, delay, horizon, lead), cases in sorted(groups.items()):
-        checks = [inside for _, inside, _ in cases if inside is not None]
-        pairs = [(abs(error), ref) for error, _, ref in cases if ref is not None]
+    for (name, delay, horizon, lead, nominal, window), cases in sorted(groups.items()):
+        checks = [inside for _, inside, _, _ in cases if inside is not None]
+        widths = [width for _, _, _, width in cases if width is not None]
+        coverage = mean(checks) if checks else None
+        if not checks or not nominal:
+            state = "sem_faixa_ou_nominal"
+        elif len(checks) < MIN_INTERVAL_CASES:
+            state = "amostra_insuficiente"
+        elif coverage < nominal-COVERAGE_TOLERANCE:
+            state = "revisar_cobertura"
+        else:
+            state = "acompanhar"
+        pairs = [(abs(error), ref) for error, _, ref, _ in cases if ref is not None]
         mae_paired = mean(error for error, _ in pairs) if pairs else None
         mae_baseline = mean(ref for _, ref in pairs) if pairs else None
         results.append(dict(serie=name, atraso_dias=delay, horizonte=horizon,
                             antecedencia_dias=lead, n=len(cases),
-                            mae=mean(abs(error) for error, _, _ in cases),
-                            vies=mean(error for error, _, _ in cases), n_faixas=len(checks),
-                            cobertura=mean(checks) if checks else None,
+                            mae=mean(abs(error) for error, _, _, _ in cases),
+                            vies=mean(error for error, _, _, _ in cases), n_faixas=len(checks),
+                            cobertura=coverage, largura_media=mean(widths) if widths else None,
+                            intervalo_nominal=nominal or None, janela_calibracao_dias=window or None,
+                            estado_faixa=state,
                             n_pareado=len(pairs), mae_ridge_pareado=mae_paired,
                             mae_referencia_semanal=mae_baseline,
                             reducao_mae=(1-mae_paired/mae_baseline) if mae_baseline else None))
     return dict(observado_ate=observed_until.isoformat(), resultados=results,
+                criterio_faixas=dict(n_minimo=MIN_INTERVAL_CASES, tolerancia=COVERAGE_TOLERANCE),
                 excluidos=dict(skipped))
 
 

@@ -46,8 +46,12 @@ def markdown_summary(report):
         lines.append("Ainda não há observações posteriores à emissão para pontuar.")
     else:
         paired = sum(row["n_pareado"] for row in rows)
+        alerts = sum(row["estado_faixa"] == "revisar_cobertura" for row in rows)
+        limited = sum(row["estado_faixa"] == "amostra_insuficiente" for row in rows)
         lines += [f"Casos avaliados: **{sum(row['n'] for row in rows)}**. "
                   f"Comparações pareadas com referência semanal: **{paired}**.",
+                  f"Grupos abaixo do critério de cobertura: **{alerts}**. "
+                  f"Grupos com amostra insuficiente: **{limited}**.",
                   "", "Veja avaliacao.json para MAE, viés e cobertura por série e horizonte."]
     return "\n".join(lines) + "\n"
 
@@ -60,8 +64,8 @@ def stage_artifact(directory, destination, report):
         copyfile(directory / relative, target)
 
     copy(Path("ativo.json"))
-    manifests = sorted((directory/"versoes").glob("*.json"))[-30:]
-    receipts = sorted((directory/"coletas").glob("*.json"))[-30:]
+    manifests = sorted((directory/"versoes").glob("*.json"))[-90:]
+    receipts = sorted((directory/"coletas").glob("*.json"))[-90:]
     for entry in manifests + receipts:
         copy(entry.relative_to(directory))
     for entry in receipts[-2:]:

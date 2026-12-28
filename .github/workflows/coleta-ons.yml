@@ -28,8 +28,25 @@ jobs:
       - name: Recuperar histórico de previsões
         run: |
           previous=$(gh run list --workflow coleta-ons.yml --status success --branch "$GITHUB_REF_NAME" --limit 1 --json databaseId --jq '.[0].databaseId // empty')
-          if [ -n "$previous" ]; then
+          if [ -n "$previous" ] && gh api "repos/$GITHUB_REPOSITORY/actions/runs/$previous/artifacts" \
+            --jq '.artifacts[] | select(.name=="ons-prospectivo" and .expired==false) | .id' | grep -q .; then
             gh run download "$previous" --name ons-prospectivo --dir local/prospectivo
+          elif [ -n "$(git ls-remote --heads origin ons-history)" ]; then
+            git clone --quiet --depth 1 --branch ons-history "https://github.com/$GITHUB_REPOSITORY.git" local/historico
+            python - <<'PY'
+          from pathlib import Path
+          from shutil import copyfile
+
+          history = Path("local/historico/versoes")
+          versions = sorted(history.glob("*.json"))[-90:]
+          if versions:
+              working = Path("local/prospectivo")
+              dest = working / "versoes"
+              dest.mkdir(parents=True, exist_ok=True)
+              for path in versions:
+                  copyfile(path, dest / path.name)
+              copyfile(versions[-1], working / "ativo.json")
+          PY
           fi
       - name: Coletar e avaliar
         run: |
@@ -42,3 +59,35 @@ jobs:
           retention-days: 30
           path: local/artefato/
           if-no-files-found: error
+  archive:
+    if: github.ref == 'refs/heads/main'
+    needs: snapshot
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v7
+        with:
+          name: ons-prospectivo
+          path: local/artefato
+      - name: Persistir emissões sem sobrescrever histórico
+        run: |
+          url="https://github.com/$GITHUB_REPOSITORY.git"
+          if [ -n "$(git ls-remote --heads "$url" ons-history)" ]; then
+            git clone --quiet --depth 1 --branch ons-history "$url" local/archive
+          else
+            git init --quiet --initial-branch=ons-history local/archive
+            git -C local/archive remote add origin "$url"
+          fi
+          python3 arquivar_relatorio.py local/artefato local/archive "$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          git -C local/archive add README.md versoes coletas relatorios
+          if ! git -C local/archive diff --cached --quiet; then
+            git -C local/archive -c user.name=energy-forecast-bot -c user.email=actions@users.noreply.github.com commit -m "ONS $GITHUB_RUN_ID"
+            git -C local/archive -c credential.helper= -c 'credential.helper=!gh auth git-credential' push origin HEAD:refs/heads/ons-history
+          fi
