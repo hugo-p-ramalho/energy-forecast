@@ -1,0 +1,25 @@
+{
+  "versao": "5ecf0b5582bb8b527b42d334b70fe94d12198946477630e20ef222f3120ee164",
+  "importado_em": "2026-12-28T21:59:35.430616+00:00",
+  "manifestos": 4,
+  "revisao_desde_coleta_anterior": {
+    "pares_comuns": 4364,
+    "revisados": 0,
+    "novos": 0,
+    "removidos": 0,
+    "revisao_absoluta_media": null
+  },
+  "pontuacao": {
+    "observado_ate": "2026-12-26",
+    "resultados": [],
+    "criterio_faixas": {
+      "n_minimo": 30,
+      "tolerancia": 0.05
+    },
+    "excluidos": {
+      "alvo_anterior_ou_no_dia_da_emissao": 4,
+      "sem_observacao": 24,
+      "emissao_diaria_repetida": 84
+    }
+  }
+}

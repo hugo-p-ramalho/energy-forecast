@@ -1,0 +1,46 @@
+{
+  "fontes": [
+    {
+      "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/carga_energia_di/CARGA_ENERGIA_2024.csv",
+      "coletado_em": "2026-12-28T21:52:45.131909+00:00",
+      "sha256": "e2efd55f73617e1e2f4195681e69677eb785b3b948becd1e92f4f98deb7585b0"
+    },
+    {
+      "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/carga_energia_di/CARGA_ENERGIA_2025.csv",
+      "coletado_em": "2026-12-28T21:52:45.234478+00:00",
+      "sha256": "18d5f6ad9a8648c6758067fddd866ea5ab798a8e42b45679726b0d84a7ff91a6"
+    },
+    {
+      "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/carga_energia_di/CARGA_ENERGIA_2026.csv",
+      "coletado_em": "2026-12-28T21:52:45.311068+00:00",
+      "sha256": "75e8b5cc37cb9c7b1c4ca510005778a2614f2992beafcd79ab8ae563011ee021"
+    }
+  ],
+  "normalizado": "5ecf0b5582bb8b527b42d334b70fe94d12198946477630e20ef222f3120ee164",
+  "cobertura": {
+    "N": {
+      "inicio": "2024-01-01",
+      "fim": "2026-12-26",
+      "linhas": 1091,
+      "lacunas": []
+    },
+    "NE": {
+      "inicio": "2024-01-01",
+      "fim": "2026-12-26",
+      "linhas": 1091,
+      "lacunas": []
+    },
+    "S": {
+      "inicio": "2024-01-01",
+      "fim": "2026-12-26",
+      "linhas": 1091,
+      "lacunas": []
+    },
+    "SE": {
+      "inicio": "2024-01-01",
+      "fim": "2026-12-26",
+      "linhas": 1091,
+      "lacunas": []
+    }
+  }
+}
