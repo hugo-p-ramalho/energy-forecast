@@ -1,0 +1,102 @@
+{
+  "versao": "17182e53695707b5d3856cf594739dd789710aa560adec1edcf8d394399b6888",
+  "importado_em": "2026-12-30T23:40:14.279976+00:00",
+  "manifestos": 6,
+  "revisao_desde_coleta_anterior": {
+    "pares_comuns": 4368,
+    "revisados": 29,
+    "novos": 8,
+    "removidos": 0,
+    "revisao_absoluta_media": 13.611205459766191
+  },
+  "pontuacao": {
+    "observado_ate": "2026-12-29",
+    "resultados": [
+      {
+        "serie": "N",
+        "atraso_dias": 1,
+        "horizonte": 2,
+        "antecedencia_dias": 1,
+        "n": 1,
+        "mae": 483.24345040006847,
+        "vies": -483.24345040006847,
+        "n_faixas": 1,
+        "cobertura": 0,
+        "largura_media": 815.2388007130648,
+        "intervalo_nominal": 0.9,
+        "janela_calibracao_dias": 90,
+        "estado_faixa": "amostra_insuficiente",
+        "n_pareado": 0,
+        "mae_ridge_pareado": null,
+        "mae_referencia_semanal": null,
+        "reducao_mae": null
+      },
+      {
+        "serie": "NE",
+        "atraso_dias": 1,
+        "horizonte": 2,
+        "antecedencia_dias": 1,
+        "n": 1,
+        "mae": 426.96497549332344,
+        "vies": -426.96497549332344,
+        "n_faixas": 1,
+        "cobertura": 1,
+        "largura_media": 1391.3037912918244,
+        "intervalo_nominal": 0.9,
+        "janela_calibracao_dias": 90,
+        "estado_faixa": "amostra_insuficiente",
+        "n_pareado": 0,
+        "mae_ridge_pareado": null,
+        "mae_referencia_semanal": null,
+        "reducao_mae": null
+      },
+      {
+        "serie": "S",
+        "atraso_dias": 1,
+        "horizonte": 2,
+        "antecedencia_dias": 1,
+        "n": 1,
+        "mae": 1099.4501447308467,
+        "vies": 1099.4501447308467,
+        "n_faixas": 1,
+        "cobertura": 0,
+        "largura_media": 2298.8568512558413,
+        "intervalo_nominal": 0.9,
+        "janela_calibracao_dias": 90,
+        "estado_faixa": "amostra_insuficiente",
+        "n_pareado": 0,
+        "mae_ridge_pareado": null,
+        "mae_referencia_semanal": null,
+        "reducao_mae": null
+      },
+      {
+        "serie": "SE",
+        "atraso_dias": 1,
+        "horizonte": 2,
+        "antecedencia_dias": 1,
+        "n": 1,
+        "mae": 4224.905744279269,
+        "vies": -4224.905744279269,
+        "n_faixas": 1,
+        "cobertura": 1,
+        "largura_media": 8278.207718268612,
+        "intervalo_nominal": 0.9,
+        "janela_calibracao_dias": 90,
+        "estado_faixa": "amostra_insuficiente",
+        "n_pareado": 0,
+        "mae_ridge_pareado": null,
+        "mae_referencia_semanal": null,
+        "reducao_mae": null
+      }
+    ],
+    "criterio_faixas": {
+      "n_minimo": 30,
+      "tolerancia": 0.05
+    },
+    "excluidos": {
+      "alvo_anterior_ou_no_dia_da_emissao": 8,
+      "sem_observacao": 72,
+      "emissao_diaria_repetida": 84
+    }
+  }
+}
