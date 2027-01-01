@@ -11,6 +11,17 @@ ORIGINS = [date(2026, month, 1) for month in (1, 4, 7, 10)]
 
 
 def audit(records, calibration_days=90):
+    names = sorted({name for name, _ in records})
+    if not names:
+        raise ValueError("Nenhuma série para auditar")
+    # Confira toda a grade antes dos ajustes. Sem o corte exato, forecasts()
+    # recuaria para o último registro disponível e mudaria os dias avaliados.
+    for first in ORIGINS:
+        for name in names:
+            for offset in range(-2, 7):
+                day = first + timedelta(days=offset)
+                if (name, day) not in records:
+                    raise ValueError(f"Auditoria incompleta: falta {name} em {day}")
     reports = {}
     for delay in (0, 1):
         measurements = []
@@ -22,6 +33,8 @@ def audit(records, calibration_days=90):
             snapshot = forecasts("".join(rows).encode(), delay, calibration_days=calibration_days)
             for name, result in snapshot.items():
                 for point in result["previsao"]:
+                    if "inferior" not in point or "superior" not in point:
+                        raise ValueError(f"Faixa ausente para {name} em {point['data']}")
                     value = records[name, date.fromisoformat(point["data"])]
                     measurements.append(dict(
                         serie=name, origem=first.isoformat(), data=point["data"],

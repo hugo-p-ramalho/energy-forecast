@@ -104,7 +104,7 @@ O serviço recarrega o manifesto em consultas seguintes. Se uma atualização fi
 
 A API apresenta opcionalmente uma faixa nominal de 90% por horizonte. Usa os quantis de resíduos de uma janela recente de 90 dias, com ajuste feito antes da janela. Quando não há pelo menos 30 origens completas para calibração ou histórico mínimo, omite a faixa. O gráfico mostra a banda e a tabela apresenta seus limites.
 
-Para auditoria retrospectiva, `python intervalos.py serie-ons-2026.csv` usa todo o ano de 2025 para calibrar e janeiro a novembro de 2026 para medir. Esse experimento usa outra janela de calibração e não certifica a cobertura das faixas do serviço. Nas quatro séries e nos dois cenários de atraso, a cobertura observada ficou entre **85,63% e 92,12%**. O relatório traz cobertura, largura e viés por horizonte, além de MAE em feriados nacionais fixos, fins de semana e picos definidos pelo P95 de treino. Feriados móveis, estaduais e municipais ficam fora desse recorte.
+Para auditoria retrospectiva, `python intervalos.py serie-ons-2026.csv` usa 2025 até 31 de dezembro sem atraso e até 30 de dezembro com atraso de um dia para calibrar e janeiro a novembro de 2026 para medir. Esse experimento usa outra janela de calibração e não certifica a cobertura das faixas do serviço. Nas quatro séries e nos dois cenários de atraso, a cobertura observada ficou entre **85,63% e 92,12%**. O relatório traz cobertura, largura e viés por horizonte, além de MAE em feriados nacionais fixos, fins de semana e picos definidos pelo P95 de treino. Feriados móveis, estaduais e municipais ficam fora desse recorte.
 
 ## Lote, Docker e testes
 
@@ -133,7 +133,7 @@ O cliente Python restringe a chave ao pedido original. Para montar snapshots no 
 
 Se ativo.json estiver corrompido, selecione um manifesto já validado da pasta versoes. Copie para um arquivo temporário no mesmo diretório com permissões adequadas e renomeie-o sobre ativo.json. Para recuar para dados anteriores, reinicie o serviço após a troca. Uma instância em execução rejeita o retrocesso para proteger a versão que está atendendo.
 
-A auditoria do cálculo efetivamente usado no serviço, com a janela móvel de 90 dias, pode ser reproduzida com `python auditar_servico.py serie-ons-2026.csv`. Foram quatro origens retrospectivas (1º de janeiro, abril, julho e outubro de 2026) e quatro subsistemas. Sem atraso, a faixa cobriu **85 de 112** observações (75,9%). Com atraso de um dia, cobriu **90 de 112** (80,4%). Essas faixas são experimentais. A amostra é pequena e os 90% são nominais. Revise a cobertura em dados futuros antes de usar as faixas para decisões.
+A auditoria do cálculo efetivamente usado no serviço, com a janela móvel de 90 dias, pode ser reproduzida com `python auditar_servico.py serie-ons-2026.csv`. A auditoria exige as duas datas de corte e os sete dias avaliados em cada série e origem. Se faltar uma dessas observações ou uma faixa, o comando informa a série e a data e interrompe o cálculo para evitar deslocar a janela ou reduzir a amostra. Foram quatro origens retrospectivas (1º de janeiro, abril, julho e outubro de 2026) e quatro subsistemas. Sem atraso, a faixa cobriu **85 de 112** observações (75,9%). Com atraso de um dia, cobriu **90 de 112** (80,4%). Essas faixas são experimentais. A amostra é pequena e os 90% são nominais. Revise a cobertura em dados futuros antes de usar as faixas para decisões.
 
 ## Validação prospectiva com o ONS
 
