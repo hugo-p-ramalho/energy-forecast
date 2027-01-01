@@ -23,3 +23,14 @@ class SeriesTest(unittest.TestCase):
         rows = read(b"id_subsistema;din_instante;val_cargaenergiamwmed\nN;2024-02-29;10\n",
                     "ons")
         self.assertEqual(list(rows.values()), [10.])
+
+    def test_ambiguous_columns(self):
+        with self.assertRaisesRegex(ValueError, "Cabeçalhos duplicados"):
+            read(b"serie,data,valor,valor\nN,2024-02-29,1,100\n")
+        for row in ("N,2024-02-29", "N,2024-02-29,10,5"):
+            with self.subTest(row=row), self.assertRaisesRegex(ValueError, "linha 2"):
+                read(f"serie,data,valor\n{row}\n".encode())
+
+    def test_extra_named_column_and_quoted_field(self):
+        rows = read(b'serie,data,valor,nota\nN,2024-02-29,10,"a,b"\n')
+        self.assertEqual(list(rows.values()), [10.])

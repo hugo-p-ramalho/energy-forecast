@@ -16,10 +16,15 @@ def read(raw, source="csv"):
     columns = ONS if source == "ons" else STANDARD
     rows = csv.DictReader(io.StringIO(raw.decode("utf-8-sig")),
                           delimiter=";" if source == "ons" else ",")
-    if not set(columns) <= set(rows.fieldnames or ()):
+    headers = rows.fieldnames or ()
+    if len(headers) != len(set(headers)):
+        raise ValueError("Cabeçalhos duplicados")
+    if not set(columns) <= set(headers):
         raise ValueError("Cabeçalhos incompatíveis")
     values = {}
     for row in rows:
+        if None in row or None in row.values():
+            raise ValueError(f"Quantidade de campos incompatível na linha {rows.line_num}")
         group, stamp, amount = (row[key] for key in columns)
         day = date.fromisoformat(stamp)
         value = float(amount)
