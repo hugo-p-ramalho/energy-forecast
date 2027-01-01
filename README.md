@@ -135,6 +135,8 @@ Se ativo.json estiver corrompido, selecione um manifesto já validado da pasta v
 
 A auditoria do cálculo efetivamente usado no serviço, com a janela móvel de 90 dias, pode ser reproduzida com `python auditar_servico.py serie-ons-2026.csv`. A auditoria exige as duas datas de corte e os sete dias avaliados em cada série e origem. Se faltar uma dessas observações ou uma faixa, o comando informa a série e a data e interrompe o cálculo para evitar deslocar a janela ou reduzir a amostra. Foram quatro origens retrospectivas (1º de janeiro, abril, julho e outubro de 2026) e quatro subsistemas. Sem atraso, a faixa cobriu **85 de 112** observações (75,9%). Com atraso de um dia, cobriu **90 de 112** (80,4%). Essas faixas são experimentais. A amostra é pequena e os 90% são nominais. Revise a cobertura em dados futuros antes de usar as faixas para decisões.
 
+O comando também informa cobertura, largura média e escore de Winkler por horizonte em `por_horizonte`. Com atraso de um dia, o sétimo horizonte corresponde a oito dias desde a última observação. Para a faixa central de 90%, o escore soma à largura da faixa 20 vezes a distância da observação ao intervalo, zero quando o valor está dentro. Quanto menor o escore, melhor o equilíbrio entre faixas estreitas e erros fora dos limites. Compare em MW médios nos mesmos casos e nível nominal. Cada horizonte reúne apenas 16 casos nesta auditoria, com maior influência das séries de maior escala sobre o escore médio.
+
 ## Validação prospectiva com o ONS
 
 ```sh
